@@ -1,0 +1,458 @@
+/* ==========================================================================
+   BOG pages — Home · My Space · Transactions
+   Figma: AENzxWKtl8Ffc95C9pWITC › Section 1 (1:14957)
+   Library components do most of the work (navbar, icon buttons, tab bar, action items, list,
+   widget, segmented, action card, avatar). Only what the library has no component for lives here:
+   Story Cover, Hero / Account Section card, square/wide product group cards, illustrations.
+   ========================================================================== */
+
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--background-background-02); }
+
+/* ---- Screen shell --------------------------------------------------------- */
+.screen {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  font-family: var(--font-family-bog);
+  color: var(--text-primary);
+  isolation: isolate;
+}
+/* Page background is its own layer so the transition can fade it without fading the content */
+.screen__bg { position: absolute; inset: 0; z-index: -1; background: var(--background-background-01); }
+.screen[data-page="home"] .screen__bg { background: linear-gradient(180deg, var(--background-background-01) 0, var(--background-background-01) 520px, #f2f4f6 760px); }
+.screen[data-page="my-space"] .screen__bg { background: #f6f8fa; }
+
+.screen__body {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 104px 0 120px;          /* status 44 + nav 60 · floating tab bar */
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+.screen__body::-webkit-scrollbar { display: none; }
+html.bog-sheet-locked .screen__body { overflow: hidden; }
+
+/* Nav bar floats over the content with the Figma "Blur" fade behind it */
+.screen__top { position: absolute; inset: 0 0 auto; z-index: 3; }
+.screen__top::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -16px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--_top, #fff) 57%, color-mix(in srgb, var(--_top, #fff) 40%, transparent));
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+  -webkit-mask: linear-gradient(180deg, #000 70%, transparent);
+          mask: linear-gradient(180deg, #000 70%, transparent);
+}
+.screen[data-page="my-space"] .screen__top { --_top: #f6f8fa; }
+.screen__top .bog-navbar__header { gap: 10px; }
+.screen__top .bog-navbar__title { font-size: var(--subtitle-large-size); line-height: var(--subtitle-large-line-height); }
+.screen__top .bog-navbar__actions { gap: var(--spacing-gap-small); }
+.bog-icon-btn .bog-icon[data-size="24"], .bog-icon[data-size="24"] { width: 24px; height: 24px; }
+.bog-icon[data-size="12"] { width: 12px; height: 12px; }
+
+.screen__tabbar { position: absolute; inset: auto 0 0; z-index: 3; }
+
+/* Profile avatar with the SOLO badge (Home nav) */
+.pg-profile { position: relative; flex: none; width: 41px; height: 41px; }
+.pg-profile > .bog-avatar { width: 41px; height: 41px; }
+.pg-profile__badge {
+  position: absolute; left: 26px; bottom: -1px;
+  display: grid; place-items: center;
+  width: 17px; height: 17px; box-sizing: border-box;
+  border: 1.4px solid var(--layer-white); border-radius: 50%;
+  background: #0d1b2b;
+}
+.pg-profile__badge img { width: 11px; height: 11px; }
+
+/* ---- Layout --------------------------------------------------------------- */
+.pg-stack { display: flex; flex-direction: column; }
+.pg-pad { padding: 0 var(--spacing-layout-padding-sides); }
+
+/* ---- Home: Stories (Story Cover — not in the library) -------------------- */
+.pg-stories {
+  position: relative;                 /* cards measure their offset from the strip (pages.js stories) */
+  display: flex; gap: 4px;
+  padding: 8px 12px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.pg-stories::-webkit-scrollbar { display: none; }
+.pg-stories { cursor: grab; user-select: none; -webkit-user-select: none; }
+.pg-story {
+  position: relative; flex: none;
+  width: 100px; height: 112px;
+  box-sizing: border-box; padding: 4px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.pg-story[data-unseen] { border: 2px solid #f03608; padding: 2px; }
+.pg-story__thumb { position: relative; width: 92px; height: 104px; border-radius: 20px; overflow: hidden; background: var(--layer-white); }
+.pg-story__thumb > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+.pg-story__thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(1,1,1,.1), rgba(1,1,1,.7)); }
+.pg-story[data-variant="title"] .pg-story__thumb::after { background: linear-gradient(0deg, rgba(1,1,1,.8), rgba(1,1,1,0)); }
+.pg-story__brand {
+  position: absolute; z-index: 1; left: 10px; top: 10px;
+  display: flex; align-items: center; gap: 4px; width: 80px;
+  color: var(--text-white-primary);
+  font-size: var(--label-xsmall-size); line-height: 16px; font-weight: 700;
+}
+.pg-story__brand > .bog-media-circle { flex: none; }
+.pg-story__brand > span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pg-story__title {
+  position: absolute; z-index: 1; left: 10px; right: 10px; bottom: 12px;
+  color: var(--text-white-primary);
+  font-size: var(--label-xsmall-size); line-height: 16px; font-weight: 700;
+}
+.pg-story__star {
+  position: absolute; z-index: 1; left: 10px; top: 10px;
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 100px;
+  background: var(--layer-white); color: var(--icon-accent);
+}
+/* _Story Badge: percent + label, flush to the right edge */
+/* sits inside the photo, so the photo's rounded edge clips it (it used to poke past it onto the ring) */
+.pg-story__badge { position: absolute; z-index: 1; right: 0; top: 52px; display: flex; flex-direction: column; align-items: flex-end; }
+.pg-story__badge span {
+  display: flex; align-items: center; height: 20px; box-sizing: border-box;
+  font-size: 11px; line-height: 16px; font-weight: 700; white-space: nowrap;
+}
+.pg-story__badge span:first-child { padding: 2px 4px; border-top-left-radius: 6px; background: var(--_b1); color: var(--_b3); }
+.pg-story__badge span:last-child  { min-width: 86px; padding: 2px 6px; border-radius: 6px 0 0 4px; background: var(--_b2); color: var(--_b1); }
+.pg-story__badge[data-color="magenta"] { --_b1: var(--badge-loyalty-vivid-magenta-layer-01); --_b2: var(--badge-loyalty-vivid-magenta-layer-02); --_b3: var(--badge-loyalty-vivid-magenta-layer-03); }
+.pg-story__badge[data-color="orange"]  { --_b1: var(--badge-loyalty-vivid-orange-layer-01, #fff3eb); --_b2: var(--badge-loyalty-vivid-orange-layer-02, #e86e11); --_b3: var(--badge-loyalty-vivid-orange-layer-03, #9a4300); }
+.pg-story__badge[data-color="blue"]    { --_b1: var(--badge-loyalty-ice-blue-layer-01, #e5f1ff); --_b2: var(--badge-loyalty-ice-blue-layer-02, #1172e8); --_b3: var(--badge-loyalty-ice-blue-layer-03, #00459a); }
+
+/* ---- Home: Dashboard accordion + Hero / Account Section ------------------ */
+.pg-balance { display: flex; align-items: center; gap: var(--spacing-gap-default); padding: 0 var(--spacing-layout-padding-sides); }
+.pg-balance__titles { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.pg-balance__label { font-size: var(--label-xsmall-size); line-height: 16px; font-weight: 500; }
+.pg-balance__value { font-size: 16px; line-height: 20px; font-weight: 700; }
+.pg-balance .bog-icon-btn { width: 32px; height: 32px; background: var(--layer-alpha-02); color: var(--icon-primary); }
+
+/* Account cards slide sideways and snap one per page; the next card peeks in 8px (Figma's edge strips) */
+.pg-account-slider { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-gap-medium); }
+.pg-account {
+  align-self: stretch;
+  display: flex; gap: var(--spacing-gap-small);
+  padding: 0 var(--spacing-layout-padding-sides);
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding: 0 var(--spacing-layout-padding-sides);
+  scrollbar-width: none; cursor: grab;
+}
+.pg-account::-webkit-scrollbar { display: none; }
+.pg-account__card[data-color="gold"] { background: var(--card-background-gold); }
+.pg-account__card[data-color="purple"] { background: var(--card-background-purple); }
+.pg-account__card {
+  position: relative;   /* the odometer layer is placed against the card */
+  flex: none; width: 100%; min-height: 158px; box-sizing: border-box;
+  scroll-snap-align: start; scroll-snap-stop: always;
+  display: flex; flex-direction: column; gap: var(--spacing-gap-small);
+  padding: var(--spacing-padding-default);
+  border-radius: 16px;
+  background: var(--card-background-blue);
+}
+.pg-account__row { display: flex; justify-content: space-between; align-items: flex-start; }
+.pg-account__art { width: 64px; height: 40px; -webkit-mask: url(assets/img/card-mask.svg) center / 64px 40px no-repeat; mask: url(assets/img/card-mask.svg) center / 64px 40px no-repeat; object-fit: cover; }
+.pg-account__name { margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; }
+.pg-account__amount, .pg-account__currs > span { font-variant-numeric: tabular-nums; }   /* rolling digits keep their width */
+.pg-account__amount { margin: 0; font-size: var(--heading-large-semibold-size, 32px); line-height: 44px; font-weight: 600; }
+.pg-account__currs { display: flex; flex-wrap: wrap; gap: 4px; font-size: var(--body-small-size); line-height: 18px; font-weight: 500; }
+.pg-account__currs > span { display: inline-flex; align-items: center; gap: 4px; padding-right: 6px; }
+.pg-account__currs > span + span::before { content: ""; width: .5px; height: 9px; margin-right: 4px; background: var(--border-alpha-02, rgba(108,112,117,.22)); opacity: .3; }
+.pg-account__currs [data-empty] { color: var(--text-disabled); }
+
+/* Accent action buttons (Figma "Action Button": 8% orange circle, orange icon) */
+.pg-actions { display: flex; justify-content: space-between; }
+.pg-actions[data-wrap] { justify-content: flex-start; gap: 8px; }
+/* Row that runs past the screen edge (Transactions › Templates): scrolls sideways edge to edge,
+   items scale in / out at the edges like the stories (pages.js stories) */
+.pg-actions[data-scroll] {
+  position: relative;
+  margin: 0 calc(-1 * var(--spacing-layout-padding-sides));
+  padding: 0 var(--spacing-layout-padding-sides);
+  overflow-x: auto; scrollbar-width: none;
+  cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.pg-actions[data-scroll]::-webkit-scrollbar { display: none; }
+.pg-actions > .bog-action-item { flex: 0 0 109px; }
+.pg-accent { --_circle: var(--layer-accent-alpha-01); --_circle-pressed: var(--layer-accent-alpha-02); --_icon: var(--icon-accent); }
+.pg-accent .bog-action-item__circle { color: var(--icon-accent); }
+.pg-actions .bog-action-item__label { font-size: var(--body-medium-size); line-height: 20px; font-weight: 500; }
+.pg-circle-amount { color: var(--text-accent); font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; }
+.pg-tint-purple { --_circle: #e7d6ff; --_icon: #6f42c1; }
+.pg-tint-blue   { --_circle: #c7e9ff; --_icon: #1b5d8f; }
+.pg-tint-grey   { --_circle: var(--layer-layer-03); --_icon: var(--icon-primary); }
+:is(.pg-tint-purple, .pg-tint-blue, .pg-tint-grey) .bog-action-item__circle { color: var(--_icon); }
+
+/* ---- Widgets / list rows on Home ----------------------------------------- */
+.pg-widgets { display: flex; flex-direction: column; gap: 32px; padding: 32px var(--spacing-layout-padding-sides); }
+.pg-widgets .bog-section__title { font-size: var(--subtitle-large-size); line-height: 20px; }
+.pg-invest-head { display: flex; align-items: center; justify-content: space-between; }
+.pg-invest-head b { font-size: var(--title-medium-size); line-height: 24px; font-weight: 600; }
+.pg-up { position: relative; display: inline-flex; align-items: center; gap: 2px; color: var(--text-success); font-size: 12px; line-height: 16px; font-weight: 600; }
+.pg-date { display: flex; justify-content: space-between; color: var(--text-secondary); font-size: 12px; line-height: 16px; font-weight: 600; }
+.pg-success { color: var(--text-success) !important; }
+.pg-segmented-sm { width: 118px; flex: none; }
+.pg-shop { background: rgba(60, 189, 177, .1) !important; }
+
+/* ---- My Space: product group cards (Square / Wide — not in the library) -- */
+.pg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-form-gap); }
+.pg-pcard {
+  color: inherit; text-decoration: none;
+  display: flex; flex-direction: column; gap: var(--spacing-gap-default);
+  padding: 16px; border-radius: 24px;
+  background: var(--layer-white);
+  box-shadow: 0 10px 7.5px rgba(108,112,117,.06), 0 4px 3px rgba(108,112,117,.06);
+}
+.pg-pcard[data-wide] { flex-direction: row; align-items: center; justify-content: space-between; height: 80px; box-sizing: border-box; }
+.pg-pcard__label { display: flex; align-items: flex-end; min-height: 28px; color: var(--text-secondary); font-size: var(--label-small-size); line-height: 16px; font-weight: 600; }
+.pg-pcard[data-wide] .pg-pcard__label { min-height: 0; }
+.pg-pcard__value { font-size: var(--title-medium-size); line-height: 24px; font-weight: 600; letter-spacing: -.1px; white-space: nowrap; }
+.pg-pcard__text { display: flex; flex-direction: column; gap: 4px; }
+
+/* Multi-layer illustrations rebuilt from the Figma vectors (positions from Figma) */
+.pg-ill { position: relative; display: block; flex: none; width: 80px; height: 60px; overflow: hidden; }
+.pg-ill[data-size="wide"] { width: 74.667px; height: 56px; }
+.pg-ill__content { position: absolute; }
+.pg-ill__content > img, .pg-ill > img { position: absolute; display: block; max-width: none; width: auto; height: auto; }
+.pg-ill img[data-fill] { width: 100%; height: 100%; }
+
+/* Services list (My Space) and section heads with a 12px chevron */
+.pg-head { display: flex; align-items: center; gap: 4px; margin: 0; font-size: var(--subtitle-large-size); line-height: 20px; font-weight: 600; letter-spacing: -.1px; }
+.pg-head[data-size="16"] { font-size: 16px; line-height: normal; }
+.pg-head-row { display: flex; align-items: center; justify-content: space-between; }
+.pg-section { display: flex; flex-direction: column; gap: var(--spacing-gap-default); }
+.pg-sections { display: flex; flex-direction: column; gap: 40px; padding: 24px var(--spacing-layout-padding-sides) 32px; }
+.pg-space { display: flex; flex-direction: column; gap: 32px; padding: 24px var(--spacing-layout-padding-sides) 32px; }
+.pg-services { display: flex; flex-direction: column; gap: 8px; }
+.pg-services .bog-list-item { padding-top: 8px; padding-bottom: 8px; }
+.pg-thumb { position: relative; width: 36px; height: 36px; margin: 2px; border-radius: 100px; overflow: hidden; }
+.pg-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pg-thumb::after { content: ""; position: absolute; inset: 0; background: url(assets/img/thumb-border.svg) center / 36px 36px; }
+
+/* ---- Offers (Figma 14:4262 "Offers - Default") ---------------------------
+   Library parts: Search input, Icon Button, Filter chips, Section + header button, Feature Card
+   (Small, Mini, Large), Action Card, Segmented Control, Donut Chart.
+   Matched here (not in the library yet): the Large card's full-bleed picture with the blurred
+   info strip and timer, the "see all" end card, the links grid, the chart legend.
+   Colours missing from bog-ui tokens — Figma variable names, Figma values. */
+.screen[data-page="offers"] {
+  --pg-brand-solo-primary-01: #faa100;
+  --pg-brand-retail-secondary-alpha-02: rgba(138, 63, 252, 0.16);
+  --pg-decorative-yellow-layer-alpha-01: rgba(242, 195, 63, 0.24);
+  --pg-decorative-magenta-layer-alpha-02: rgba(255, 138, 188, 0.32);
+}
+.pg-offers__top { display: flex; flex-direction: column; gap: var(--spacing-gap-default); padding: var(--spacing-padding-large) var(--spacing-layout-padding-sides) var(--spacing-padding-medium); }
+.pg-offers__search { display: flex; align-items: center; gap: var(--spacing-gap-default); }
+.pg-offers__search .bog-search { flex: 1 1 auto; min-width: 0; }
+.pg-offers__top .bog-chip-group { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--spacing-layout-padding-sides)); padding: 0 var(--spacing-layout-padding-sides); }
+.pg-offers__top .bog-chip-group::-webkit-scrollbar { display: none; }
+.pg-offers__top .bog-chip { flex: none; }
+.bog-chip > .bog-icon.pg-chip-solo { color: var(--pg-brand-solo-primary-01); }
+
+/* Horizontal rows of cards, edge to edge, draggable with the mouse */
+.pg-hscroll {
+  display: flex; gap: var(--spacing-gap-medium); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  margin: 0 calc(-1 * var(--spacing-layout-padding-sides)); padding: 0 var(--spacing-layout-padding-sides); cursor: grab; user-select: none;
+}
+.pg-hscroll::-webkit-scrollbar { display: none; }
+.pg-hscroll > * { flex: none; }
+/* Rows snap so a card always lands at the left edge (16px in), like the native app's carousels */
+.pg-hscroll { scroll-snap-type: x mandatory; scroll-padding-inline: var(--spacing-layout-padding-sides); overscroll-behavior-x: contain; }
+.pg-hscroll > * { scroll-snap-align: start; }
+.pg-hscroll img { -webkit-user-drag: none; }
+.pg-hscroll .bog-feature[data-size="small"] { width: 163.5px; }
+.pg-more { display: flex; align-items: center; height: 123px; padding: 0 12px 0 0; }
+
+/* Large Feature Card as in Figma: picture fills the card, info on a blurred 75% white strip */
+.bog-feature[data-size="large"].pg-hero { position: relative; width: 339px; height: 255px;
+  /* the blurred strip is its own layer, which a rounded overflow clip misses in Chrome/Safari:
+     clip the card itself so the photo never shows square corners */
+  clip-path: inset(0 round var(--radius-default)); }
+.bog-feature[data-size="large"].pg-hero .bog-feature__media { position: absolute; inset: 0; height: auto; }
+.pg-hero .bog-feature__media > img[data-shift] { position: absolute; left: 0; top: -62.13%; width: 100%; height: 198.75%; object-fit: fill; }
+.pg-hero .bog-feature__offer { display: flex; align-items: center; gap: var(--spacing-gap-x-small); }
+.pg-hero .bog-feature__offer .bog-feature__tag { min-height: 24px; }
+.pg-hero .bog-feature__info {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  -webkit-backdrop-filter: blur(50px); backdrop-filter: blur(50px);
+  background: color-mix(in srgb, var(--background-background-01) 75%, transparent);
+}
+.pg-hero .bog-feature__desc { color: var(--text-primary); }
+.pg-hero .bog-feature__info > .bog-feature__tag { flex: none; gap: var(--spacing-gap-x-small); min-height: 24px; padding: 0 var(--spacing-padding-small) 0 var(--spacing-padding-x-small); }
+.bog-feature__tag[data-type="soon"] { background: var(--status-neutral-02); }
+
+/* "See all" end card of the top row */
+.pg-seeall { position: relative; display: block; width: 244px; height: 255px; border-radius: var(--radius-default); background: var(--layer-layer-03); color: var(--text-black); text-decoration: none; overflow: hidden; }
+.pg-seeall__stack > img { position: absolute; left: calc(50% - 6px); top: 112px; width: 12px; height: 12px; box-sizing: border-box; border: 1px solid var(--border-white); border-radius: var(--radius-2x-small); object-fit: cover; }
+.pg-seeall__label { position: absolute; left: 0; right: 0; top: 197px; text-align: center; font-size: var(--label-medium-size); line-height: 20px; font-weight: 600; text-decoration: underline; }
+
+/* Mini cards (Explore): Figma radius 16 */
+.pg-explore { gap: var(--spacing-gap-medium); align-items: flex-start; }
+.pg-explore .bog-feature__media { border-radius: var(--radius-default); }
+.pg-explore .bog-feature__title { white-space: normal; }
+
+/* Action Card with an 80 × 60 illustration */
+.pg-ill[data-size="80"] { width: 80px; height: 60px; flex: none; }
+
+/* Links: Financial offers · PLUS offer · Gift cards */
+.pg-links { display: flex; gap: var(--spacing-gap-small); }
+.pg-links > * { flex: 1 1 0; min-width: 0; }
+.pg-links__big {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 186px;
+  border-radius: var(--radius-medium); background: var(--pg-brand-retail-secondary-alpha-02); color: inherit; text-decoration: none; overflow: hidden;
+}
+.pg-ill[data-size="offers"] { width: 124px; height: 93px; }
+.pg-links__label { color: var(--text-primary); font-size: 13px; line-height: 18px; font-weight: 700; text-align: center; }
+.pg-links__col { display: flex; flex-direction: column; gap: var(--spacing-gap-small); }
+.pg-links__card { position: relative; display: block; height: 89px; border-radius: var(--radius-medium); overflow: hidden; color: inherit; text-decoration: none; }
+.pg-links__card[data-color="yellow"]  { background: var(--pg-decorative-yellow-layer-alpha-01); }
+.pg-links__card[data-color="magenta"] { background: var(--pg-decorative-magenta-layer-alpha-02); }
+.pg-links__card .pg-links__label { position: absolute; left: 0; right: 0; top: 16px; line-height: normal; white-space: nowrap; }
+.pg-links__card .pg-ill { position: absolute; left: calc(50% - 52px); width: 104px; height: 78px; overflow: hidden; }
+
+/* Savings chart: segmented periods, donut, three-column legend */
+.pg-chart { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-gap-large); padding: var(--spacing-padding-default); border-radius: var(--radius-default); background: var(--layer-layer-03); }
+.pg-chart > .bog-segmented { align-self: stretch; }
+.pg-chart .bog-donut { width: 240px; height: 240px; }
+.pg-legend { display: flex; align-self: stretch; }
+.pg-legend__item { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; gap: var(--spacing-gap-x-small); min-width: 0; padding: var(--spacing-padding-small) var(--spacing-padding-x-small); text-align: center; }
+.pg-legend__dot { width: 12px; height: 12px; border-radius: var(--radius-full); }
+.pg-legend__label { color: var(--text-secondary); font-size: var(--body-small-size); line-height: var(--body-small-line-height); font-weight: 500; }
+.pg-legend__value { color: var(--text-primary); font-size: var(--list-body-medium-size); line-height: var(--list-body-medium-line-height); font-weight: 500; }
+
+/* ---- Offers › Filter sheet (Figma 20:7574): sections 24 apart, title 12 above its content */
+.pg-filter { display: flex; flex-direction: column; gap: var(--spacing-gap-large); }
+.pg-filter__section { display: flex; flex-direction: column; gap: var(--spacing-gap-medium); }
+.pg-filter__groups { display: flex; flex-direction: column; gap: var(--spacing-gap-medium); }
+.pg-filter__title {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--body-medium-size);
+  line-height: var(--body-medium-line-height);
+  font-weight: var(--body-medium-weight);
+}
+
+/* ---- Offers › Offer page (Figma Lifestyle Offers 11868:27491), opened from a card App Store-style.
+   The page is laid out full size; pages.js moves/scales it from the card's rect and clips its height. */
+.screen[data-page="offers"] {
+  --pg-decorative-purple-layer-alpha-00: rgba(188, 143, 255, 0.12);   /* Figma decorative/purple/layer_alpha_00 (not in tokens) */
+  --pg-decorative-magenta-layer-alpha-0: rgba(255, 138, 188, 0.08);   /* Figma decorative/magenta/layer_alpha_0 (not in tokens) */
+}
+.pg-op { position: absolute; inset: 0; z-index: 3; }
+.pg-op[hidden] { display: none; }
+.pg-op__dim { position: absolute; inset: 0; background: var(--support-overlay-canvas); opacity: 0; }
+.pg-op__page {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  transform-origin: 0 0; overflow: hidden;
+  background: var(--background-background-01);
+  will-change: transform, clip-path;
+}
+.pg-op__scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding-bottom: 112px; }
+.pg-op__scroll::-webkit-scrollbar { display: none; }
+.pg-op__hero { position: relative; height: 211px; overflow: hidden; background: var(--layer-layer-03); }
+.pg-op__hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pg-op__hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0)); opacity: var(--pg-op-shade, 1); }
+.pg-op__brand { padding: var(--spacing-padding-small) var(--spacing-layout-padding-sides); border-bottom: 1px solid var(--border-alpha-01); }
+.pg-op__ctas { display: flex; gap: var(--spacing-gap-small); }
+.pg-op__about { display: flex; flex-direction: column; gap: var(--spacing-gap-default); padding: var(--spacing-padding-default) var(--spacing-layout-padding-sides) 0; }
+.pg-op__badges { display: flex; gap: var(--spacing-gap-small); }
+.pg-op__text, .pg-op__note-title { margin: 0; font-size: var(--body-medium-size); line-height: var(--body-medium-line-height); font-weight: var(--body-medium-weight); color: var(--text-secondary); }
+.pg-op__note { display: flex; flex-direction: column; gap: 4px; }
+.pg-op__note-title { font-size: var(--body-medium-bold-size); line-height: var(--body-medium-bold-line-height); font-weight: var(--body-medium-bold-weight); color: var(--text-primary); }
+.pg-op__more { margin-top: var(--spacing-section-gap, 32px); padding: 0 var(--spacing-layout-padding-sides); }
+.pg-op__plus { background: var(--status-accent-02); color: var(--text-white-primary); }
+.pg-op__cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-gap-small); }
+.pg-op__cards .bog-action-card { border: 0; min-height: 68px; }
+.pg-op__cards .bog-action-card[data-fill="purple"]  { background: var(--pg-decorative-purple-layer-alpha-00); }
+.pg-op__cards .bog-action-card[data-fill="magenta"] { background: var(--pg-decorative-magenta-layer-alpha-0); }
+.pg-op__nav { position: absolute; top: 0; left: 0; right: 0; color: var(--text-white-primary); pointer-events: none; }
+.pg-op__nav-row { display: flex; justify-content: space-between; align-items: center; height: 44px; padding: 0 var(--spacing-layout-padding-sides); }
+.pg-op__nav .bog-icon-btn { pointer-events: auto; }
+/* while it's open the offers list underneath stays put */
+.screen[data-op-open] .screen__body { overflow: hidden; }
+/* App Store press: the card sinks a little under the finger */
+.screen[data-page="offers"] .bog-feature:not([data-size="mini"]) { transition: scale 0.25s cubic-bezier(0.2, 0, 0, 1); }
+.screen[data-page="offers"] .bog-feature[data-pressed] { scale: 0.96; }
+
+/* ---- Offers › pull past a row's end to open the section (end-arrow "pressure") */
+.pg-hscroll { overscroll-behavior-x: none; }
+.pg-more .bog-icon-btn { position: relative; scale: calc(1 + 0.25 * var(--pull, 0)); transition: background-color 0.15s, color 0.15s; }
+/* progress ring fills as you pull */
+.pg-more .bog-icon-btn::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  background: conic-gradient(var(--icon-accent) calc(var(--pull, 0) * 360deg), var(--support-support-02) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  opacity: clamp(0, calc(var(--pull, 0) * 5), 1);
+  pointer-events: none;
+}
+.pg-more[data-armed] .bog-icon-btn { --_bg: var(--button-primary-default); --_fg: var(--text-on-primary); animation: pg-more-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes pg-more-pop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+/* Filter active (Figma 11868:26132): results grid in place of the sections */
+.pg-results { padding: var(--spacing-padding-large) var(--spacing-layout-padding-sides) 120px; }
+.pg-results[hidden] { display: none; }
+.pg-offers > .bog-section-page[hidden] { display: none; }
+.pg-results__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-gap-default); }
+.pg-results__grid > .bog-feature { width: auto; min-width: 0; }
+
+/* ---- Load motion: hidden until the slot animation picks it up ------------- */
+.screen[data-loading] [data-slot] { opacity: 0; }
+
+/* Countdown digits keep their width, so the tag doesn't wobble as it ticks */
+.bog-feature__tag[data-type="timer"] { font-variant-numeric: tabular-nums; }
+
+/* Hide balance: the number's characters fade out and bullets, spread evenly over the same box, fade in.
+   With a small drop: a character sinks 4 px as it goes, its bullet drops 4 px into place from above
+   (and the reverse when showing). The width never changes. The swaps run left to right, 35 ms apart
+   (--i is the place), each 50 ms for the fade and 200 ms for the move, ease-out. */
+.pg-money__box { position: relative; display: inline-block; white-space: pre; }
+.pg-money__dots { position: absolute; inset: 0; display: flex; justify-content: space-around; pointer-events: none; }
+.pg-money__dot::before { content: "•"; }
+.pg-money__d { position: relative; top: 0; }           /* top, not translate: the characters stay inline, so kerning and width hold */
+.pg-money__d { transition: opacity 50ms ease-out calc(var(--i, 0) * 35ms), top 200ms ease-out calc(var(--i, 0) * 35ms); }
+.pg-money__dot { opacity: 0; translate: 0 -4px; transition: opacity 50ms ease-out calc(var(--i, 0) * 35ms), translate 200ms ease-out calc(var(--i, 0) * 35ms); }
+[data-masked] .pg-money__d { opacity: 0; top: 4px; }
+[data-masked] .pg-money__dot { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .pg-money__d, .pg-money__dot { transition: none; } }
+
+/* ---- Home › pull to refresh ----------------------------------------------------------------
+   The page content moves down by --ptr-y (set by pages.js); the indicator sits in the gap under the
+   nav bar. The slot is meant to be swapped for a Lottie later; --ptr-p (0–1, pull progress) and
+   data-state (pull | armed | loading | done) are there for it. */
+.pg-ptr {
+  position: absolute; left: 0; right: 0; top: 104px; z-index: 0;
+  height: var(--ptr-y, 0px);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; pointer-events: none;
+}
+.pg-ptr__slot { display: grid; place-items: center; width: 40px; height: 40px; opacity: var(--ptr-p, 0); scale: calc(.6 + .4 * var(--ptr-p, 0)); }
+.screen__body[data-ptr-active] > :not(.pg-ptr) { translate: 0 var(--ptr-y, 0px); }
+/* Default indicator: while pulling, the spinner stands still and turns with the pull; it spins once loading */
+.pg-ptr .bog-spinner { rotate: calc(var(--ptr-p, 0) * 270deg); }
+.pg-ptr:not([data-state="loading"]) .bog-spinner__ring { animation-play-state: paused; }
+
+/* ---- Hub (Figma 33:41272) ---- */
+.bog-action-card.pg-hub__profile { background: var(--layer-layer-02); box-shadow: none; }
+.pg-hub__products { gap: var(--spacing-gap-default); }
+.pg-hub__products .pg-hub__row + .pg-hub__row { margin-top: 8px; }
+.pg-hub__row .bog-action-item__label { overflow-wrap: normal; }
+/* Mini widgets — not in bog-ui yet. Tints have no token (Figma: rgba(79,209,86,.06) / rgba(255,142,66,.06)). */
+.pg-hub__widgets { display: flex; gap: 8px; }
+.pg-hub__widget { flex: 1 1 0; min-width: 0; min-height: 68px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: var(--radius-medium); color: var(--text-primary); text-decoration: none; }
+.pg-hub__widget[data-tone="green"]  { background: rgba(79, 209, 86, .06); }
+.pg-hub__widget[data-tone="orange"] { background: rgba(255, 142, 66, .06); }
+.pg-hub__widget-title { display: flex; align-items: center; gap: 6px; font-size: var(--label-small-size); line-height: 16px; font-weight: 600; }
+.pg-hub__widget-row { display: flex; align-items: center; gap: 8px; justify-content: space-between; font-size: var(--body-small-size); line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.pg-hub__code { flex: 1; font-size: 11px; line-height: 16px; }
+.pg-hub__rate { display: inline-flex; align-items: center; gap: 4px; color: var(--text-success); }
+.pg-hub__budget { display: flex; flex-direction: column; }
+.pg-hub__bar { position: relative; height: 2px; border-radius: 40px; background: var(--layer-alpha-02); overflow: hidden; }
+.pg-hub__bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--value); border-radius: 24px; background: var(--text-accent); }
+/* The Hub grid keeps three columns, so the short last row lines up on the left (as in Figma) */
+.bog-action-items.pg-hub__row { display: grid; grid-template-columns: repeat(3, minmax(0, 109px)); justify-content: space-between; gap: 8px; }
+.bog-action-items.pg-hub__row > .bog-action-item { max-width: 109px; }

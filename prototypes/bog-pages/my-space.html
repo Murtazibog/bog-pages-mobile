@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Space — BOG</title>
+<link rel="stylesheet" href="../../bog-ui/bog-ui.css">
+<link rel="stylesheet" href="pages.css">
+<script src="../../bog-ui/bog-ui.js" defer></script>
+<script src="ill.js" defer></script>
+<script src="pages.js" defer></script>
+</head>
+<body>
+<!-- Figma 1:12426 "Current Products Page" -->
+<div class="screen" data-page="my-space" data-loading>
+  <div class="screen__bg"></div>
+  <div class="screen__body">
+    <div class="pg-space">
+      <section class="pg-section">
+        <div class="pg-head-row" data-slot>
+          <h2 class="pg-head">ჩემი სივრცე</h2>
+          <button class="bog-btn" data-type="neutral" data-size="small"><span class="bog-icon" data-icon="plus"></span>Add</button>
+        </div>
+        <div class="pg-grid" data-slot>
+          <a class="pg-pcard" href="#"><span class="pg-ill" data-ill="accounts"></span><span class="pg-pcard__text"><span class="pg-pcard__label">ანგარიშები და ბარათები</span><span class="pg-pcard__value">5,224.10 ₾</span></span></a>
+          <a class="pg-pcard" href="#"><span class="pg-ill" data-ill="loyalty-card"></span><span class="pg-pcard__text"><span class="pg-pcard__label">ლოიალურობა</span><span class="pg-pcard__value">0.00 ₾</span></span></a>
+        </div>
+        <div class="pg-grid" data-slot>
+          <a class="pg-pcard" href="#"><span class="pg-ill" data-ill="piggy"></span><span class="pg-pcard__text"><span class="pg-pcard__label">ყულაბა</span><span class="pg-pcard__value">1,234.15 ₾</span></span></a>
+          <a class="pg-pcard" href="#"><span class="pg-ill"><img data-fill style="inset:0;mix-blend-mode:darken" src="assets/ill/investments.png" alt=""></span><span class="pg-pcard__text"><span class="pg-pcard__label">ინვესტიციები</span><span class="pg-pcard__value">3 113,44 $</span></span></a>
+        </div>
+        <a class="pg-pcard" data-wide href="#" data-slot>
+          <span class="pg-pcard__text"><span class="pg-pcard__label">საპენსიო დანაზოგი</span><span class="pg-pcard__value">25,841.50 ₾</span></span>
+          <span class="pg-ill" data-ill="deposit" data-size="wide"></span>
+        </a>
+      </section>
+      <div class="bog-list pg-services">
+        <a class="bog-list-item" href="#" data-slot>
+          <span class="bog-icon-holder" data-size="40"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/icons/automatic-payment-16.svg)"></span></span>
+          <span class="bog-list-item__content"><span class="bog-list-item__label">ავტომატური დავალებები</span><span class="bog-list-item__subtitle">6 აქტიური დავალება</span></span>
+          <span class="bog-list-item__chevron"></span>
+        </a>
+        <a class="bog-list-item" href="#" data-slot>
+          <span class="bog-icon-holder" data-size="40"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/icons/debit-card-16.svg)"></span></span>
+          <span class="bog-list-item__content"><span class="bog-list-item__label">სამგზავრო ბარათი</span><span class="bog-list-item__subtitle">1 კვირა</span></span>
+          <span class="bog-list-item__chevron"></span>
+        </a>
+        <a class="bog-list-item" href="#" data-slot>
+          <span class="bog-icon-holder" data-size="40"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/icons/insurance-16.svg)"></span></span>
+          <span class="bog-list-item__content"><span class="bog-list-item__label">დაზღვევა</span><span class="bog-list-item__subtitle">2 აქტიური პოლისი</span></span>
+          <span class="bog-list-item__chevron"></span>
+        </a>
+        <a class="bog-list-item" href="#" data-slot>
+          <span class="pg-thumb"><img src="assets/img/nakrebi.png" alt=""></span>
+          <span class="bog-list-item__content"><span class="bog-list-item__label">ნაკრები M</span><span class="bog-list-item__subtitle">შემდეგი გადახდა: 23.06.2023</span></span>
+          <span class="bog-list-item__chevron"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen__top">
+    <header class="bog-navbar">
+      <div class="bog-statusbar"></div>
+      <div class="bog-navbar__header">
+        <button class="bog-icon-btn" data-type="neutral" aria-label="QR"><span class="bog-icon" data-size="24" style="--icon:url(../../prototypes/bog-pages/assets/icons/qr.svg)"></span></button>
+        <div class="bog-navbar__titles"><h1 class="bog-navbar__title">ჩემი სივრცე</h1></div>
+        <div class="bog-navbar__actions"><button class="bog-icon-btn" data-type="neutral" aria-label="Contact us"><span class="bog-icon" data-size="24" style="--icon:url(../../prototypes/bog-pages/assets/icons/contact-us.svg)"></span></button></div>
+      </div>
+    </header>
+  </div>
+  <div class="screen__tabbar">
+    <nav class="bog-tabbar" aria-label="Main">
+      <div class="bog-tabbar__bar">
+        <a class="bog-tabbar__item" href="home.html" data-page="home">Home</a>
+        <a class="bog-tabbar__item" href="my-space.html" data-page="my-space" aria-current="page">My Space</a>
+        <a class="bog-tabbar__item" href="transactions.html" data-page="payments">Transactions</a>
+        <a class="bog-tabbar__item" href="offers.html" data-page="offers">Offers</a>
+        <a class="bog-tabbar__item" href="hub.html" data-page="hub">Hub</a>
+      </div>
+    </nav>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Offers — BOG</title>
+<link rel="stylesheet" href="../../bog-ui/bog-ui.css">
+<link rel="stylesheet" href="pages.css">
+<script src="../../bog-ui/bog-ui.js" defer></script>
+<script src="ill.js" defer></script>
+<script src="pages.js" defer></script>
+</head>
+<body>
+<!-- Figma 14:4262 "Offers - Default" -->
+<div class="screen" data-page="offers" data-loading>
+  <div class="screen__bg"></div>
+  <div class="screen__body">
+    <div class="pg-offers">
+
+      <!-- Search + filters -->
+      <div class="pg-offers__top" data-slot>
+        <div class="pg-offers__search">
+          <div class="bog-search">
+            <label class="bog-search__box">
+              <span class="bog-search__icon"></span>
+              <input class="bog-search__input" type="search" placeholder="Search" aria-label="Search offers">
+              <button type="button" class="bog-search__clear" aria-label="Clear"></button>
+            </label>
+          </div>
+          <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="Filters" data-sheet-open="offers-filter"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/offers2/08b7e.svg)"></span><span class="bog-notification-badge pg-filter-count" data-status="accent" hidden>1</span></button>
+        </div>
+        <div class="bog-chip-group"><button type="button" class="bog-chip" data-type="filter" aria-pressed="false"><span class="bog-icon pg-chip-solo" style="--icon:url(../../prototypes/bog-pages/assets/offers2/4770f.svg)"></span>Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button></div>
+      </div>
+
+      <main class="bog-section-page">
+      <!-- Top offers -->
+      <section class="bog-section" data-slot>
+        <div class="pg-hscroll">
+          <a class="bog-feature pg-hero" href="#" data-size="large"><span class="bog-feature__media"><img src="assets/offers2/8ce59.png" alt="" data-shift><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="mr">5X MR Points</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="40"><img src="assets/offers2/6baa7.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span><span class="bog-feature__tag" data-type="timer"><span class="bog-icon" data-size="16" style="--icon:url(../../prototypes/bog-pages/assets/offers2/3b5cc.svg)"></span>10:28:12</span></span></a>
+          <a class="bog-feature pg-hero" href="#" data-size="large"><span class="bog-feature__media"><img src="assets/offers2/eb7cd.png" alt="" style="object-position:bottom"><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="cashback">50% Cashback</span><span class="bog-feature__tag">Max. 500 ₾</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="40"><img src="assets/offers2/e6f56.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature pg-hero" href="#" data-size="large"><span class="bog-feature__media"><img src="assets/offers2/e1e2b.png" alt=""><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="plus">2X PLUS Points</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="40"><img src="assets/offers2/58501.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature pg-hero" href="#" data-size="large"><span class="bog-feature__media"><img src="assets/offers2/898bc.png" alt=""><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="sale">-25% Discount</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="40"><img src="assets/offers2/1a8f3.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature pg-hero" href="#" data-size="large"><span class="bog-feature__media"><img src="assets/offers2/c0049.png" alt="" style="object-position:bottom"><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="plus">2X PLUS Points</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="40"><img src="assets/offers2/ec72f.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="pg-seeall" href="#"><span class="pg-seeall__stack"><img src="assets/offers2/79654.png" alt="" style="transform:rotate(40deg)"><img src="assets/offers2/79654.png" alt="" style="transform:rotate(-50.16deg)"><img src="assets/offers2/79654.png" alt="" style="transform:rotate(48.2deg)"></span><span class="pg-seeall__label">ყველას ნახვა</span></a>
+        </div>
+      </section>
+      <section class="bog-section" data-slot>
+        <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title">შეთავაზებები შენთვის</h2></div><button class="bog-btn" data-type="neutral" data-size="small">ყველა</button></header>
+        <div class="pg-hscroll">
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/dc6ea.png" alt=""><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="mr">5X MR</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/58501.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/a41cb.png" alt="" style="object-position:bottom"><span class="bog-feature__tags"><span class="bog-feature__tag">Max. 500 ₾</span></span><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="cashback">20 %Cashback</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/4c6d8.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/7938b.png" alt="" style="object-position:bottom"><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="plus">2X PLUS</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/e6f56.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/25bfd.png" alt=""><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="sale">25% Discount</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/753c0.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/afcf6.png" alt=""><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="other">Other</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/ccdce.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/5a1cc.png" alt="" style="object-position:bottom"><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="plus">2X PLUS</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/2733d.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/f4a8c.png" alt="" style="object-position:bottom"><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="sale">25% Discount</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/89e21.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/b684a.png" alt=""><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="mr">5X MR</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/0b373.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <div class="pg-more"><button class="bog-icon-btn" data-type="neutral-ghost" data-size="small" aria-label="More"><span class="bog-icon" data-icon="chevron-right"></span></button></div>
+        </div>
+      </section>
+      <section class="bog-section" data-slot>
+        <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title">Limited Time Deals</h2></div></header>
+        <div class="pg-hscroll">
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/f4a8c.png" alt="" style="object-position:bottom"><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="timer">00:00:00</span></span><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="sale">25% Discount</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/89e21.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/b684a.png" alt=""><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="timer">04:52:36</span></span><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="mr">5X MR</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/0b373.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/5a1cc.png" alt="" style="object-position:bottom"><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="timer">04:52:36</span></span><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="plus">2X PLUS</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/2733d.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/25bfd.png" alt=""><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="timer">04:52:36</span></span><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="sale">25% Discount</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/753c0.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/dc6ea.png" alt=""><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="timer">04:52:36</span></span><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="mr">5X MR</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/58501.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/a41cb.png" alt="" style="object-position:bottom"><span class="bog-feature__tags"><span class="bog-feature__tag">მაქს. 500 ₾</span><span class="bog-feature__tag" data-type="timer">23:17</span></span><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="cashback">30% Cashback</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/4c6d8.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/7938b.png" alt="" style="object-position:bottom"><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="timer">04:52:36</span></span><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="plus">2X PLUS</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/e6f56.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <div class="pg-more"><button class="bog-icon-btn" data-type="neutral-ghost" data-size="small" aria-label="More"><span class="bog-icon" data-icon="chevron-right"></span></button></div>
+        </div>
+      </section>
+      <section class="bog-section" data-slot>
+        <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title">სპორტი</h2></div><button class="bog-btn" data-type="neutral" data-size="small">ყველა</button></header>
+        <div class="pg-hscroll">
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/1bee0.png" alt=""><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="mr">5X MR</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/49478.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Golds GYM</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/04192.png" alt=""><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="sale">25% Discount</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/b305d.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">TSRE</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/f5c00.png" alt="" style="object-position:bottom"><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="plus">2X PLUS</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/e6f56.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/a41cb.png" alt="" style="object-position:bottom"><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="cashback">Cashback</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/4c6d8.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/afcf6.png" alt=""><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="other">Other</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/ccdce.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/5a1cc.png" alt="" style="object-position:bottom"><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="plus">2X PLUS</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/2733d.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/f4a8c.png" alt="" style="object-position:bottom"><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="sale">25% Discount</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/89e21.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/b684a.png" alt=""><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="mr">5X MR</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/0b373.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <div class="pg-more"><button class="bog-icon-btn" data-type="neutral-ghost" data-size="small" aria-label="More"><span class="bog-icon" data-icon="chevron-right"></span></button></div>
+        </div>
+      </section>
+
+      <!-- Explore -->
+      <section class="bog-section" data-slot>
+        <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title">აღმოაჩინე</h2></div></header>
+        <div class="pg-hscroll pg-explore"><a class="bog-feature" href="#" data-size="mini"><span class="bog-feature__media"><img src="assets/offers2/b312a.png" alt="" style="object-position:bottom"></span><span class="bog-feature__info"><span class="bog-feature__text"><span class="bog-feature__title">შავი პარასკევი</span></span></span></a><a class="bog-feature" href="#" data-size="mini"><span class="bog-feature__media"><img src="assets/offers2/80ca9.png" alt=""></span><span class="bog-feature__info"><span class="bog-feature__text"><span class="bog-feature__title">ავტომობილები</span></span></span></a><a class="bog-feature" href="#" data-size="mini"><span class="bog-feature__media"><img src="assets/offers2/fd935.png" alt=""></span><span class="bog-feature__info"><span class="bog-feature__text"><span class="bog-feature__title">ზაფხული</span></span></span></a><a class="bog-feature" href="#" data-size="mini"><span class="bog-feature__media"><img src="assets/offers2/f58dc.png" alt=""></span><span class="bog-feature__info"><span class="bog-feature__text"><span class="bog-feature__title">GYM</span></span></span></a><a class="bog-feature" href="#" data-size="mini"><span class="bog-feature__media"><img src="assets/offers2/e19a1.png" alt=""></span><span class="bog-feature__info"><span class="bog-feature__text"><span class="bog-feature__title">აზიური სამზარეულო</span></span></span></a></div>
+      </section>
+
+      <a class="bog-action-card" href="#" data-slot>
+        <span class="pg-ill" data-ill="select-offer" data-size="80"></span>
+        <span class="bog-action-card__content"><span class="bog-action-card__title">აირჩიე PLUS ბარათის შეთავაზება</span></span>
+        <span class="bog-action-card__chevron"></span>
+      </a>
+
+      <!-- Links -->
+      <div class="pg-links" data-slot>
+        <a class="pg-links__big" href="#"><span class="pg-ill" data-ill="offers-app" data-size="offers"></span><span class="pg-links__label">ფინანსური<br>შეთავაზებები</span></a>
+        <div class="pg-links__col">
+          <a class="pg-links__card" data-color="yellow" href="#"><span class="pg-ill" data-ill="plus-card" style="top:36px"></span><span class="pg-links__label">PLUS შეთავაზება</span></a>
+          <a class="pg-links__card" data-color="magenta" href="#"><span class="pg-ill" data-ill="gift-card-2" style="top:40px"></span><span class="pg-links__label">სასაჩუქრე ბარათები</span></a>
+        </div>
+      </div>
+
+      <section class="bog-section" data-slot>
+        <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title">მალე დასრულდება</h2></div><button class="bog-btn" data-type="neutral" data-size="small">ყველა</button></header>
+        <div class="pg-hscroll">
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/65bc3.png" alt="" style="object-position:bottom"><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="timer">2 Days</span></span><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="cashback">Cashback</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/4c6d8.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/5a1cc.png" alt="" style="object-position:bottom"><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="timer">2 Days</span></span><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="plus">2X PLUS</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/2733d.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/f4a8c.png" alt="" style="object-position:bottom"><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="timer">2 Days</span></span><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="sale">25% Discount</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/89e21.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/dc6ea.png" alt=""><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="timer">2 Days</span></span><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="mr">5X MR</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/58501.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/7938b.png" alt="" style="object-position:bottom"><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="timer">2 Days</span></span><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="plus">2X PLUS</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/e6f56.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/25bfd.png" alt=""><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="timer">2 Days</span></span><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="sale">25% Discount</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/753c0.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/afcf6.png" alt=""><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="timer">2 Days</span></span><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="other">Other</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/ccdce.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/b684a.png" alt=""><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="timer">2 Days</span></span><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="mr">5X MR</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/0b373.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <div class="pg-more"><button class="bog-icon-btn" data-type="neutral-ghost" data-size="small" aria-label="More"><span class="bog-icon" data-icon="chevron-right"></span></button></div>
+        </div>
+      </section>
+      <section class="bog-section" data-slot>
+        <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title">მალე დაიწყება</h2></div><button class="bog-btn" data-type="neutral" data-size="small">ყველა</button></header>
+        <div class="pg-hscroll">
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/7938b.png" alt="" style="object-position:bottom"><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="soon">2 Days</span></span><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="plus">2X PLUS</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/e6f56.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/b684a.png" alt=""><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="soon">2 Days</span></span><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="mr">5X MR</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/0b373.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/25bfd.png" alt=""><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="soon">2 Days</span></span><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="sale">25% Discount</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/753c0.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/0d436.png" alt="" style="object-position:bottom"><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="soon">2 Days</span></span><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="cashback">Cashback</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/4c6d8.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/dc6ea.png" alt=""><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="soon">2 Days</span></span><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="mr">5X MR</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/58501.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/afcf6.png" alt=""><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="soon">2 Days</span></span><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="other">Other</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/ccdce.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/5a1cc.png" alt="" style="object-position:bottom"><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="soon">2 Days</span></span><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="plus">2X PLUS</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/2733d.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/f4a8c.png" alt="" style="object-position:bottom"><span class="bog-feature__tags"><span class="bog-feature__tag" data-type="soon">2 Days</span></span><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="sale">25% Discount</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/89e21.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <div class="pg-more"><button class="bog-icon-btn" data-type="neutral-ghost" data-size="small" aria-label="More"><span class="bog-icon" data-icon="chevron-right"></span></button></div>
+        </div>
+      </section>
+
+      <!-- Savings chart -->
+      <div class="pg-chart" data-slot>
+        <div class="bog-segmented" role="radiogroup" aria-label="Period">
+          <button class="bog-segment" role="radio" aria-checked="true">1 თვე</button>
+          <button class="bog-segment" role="radio" aria-checked="false">3 თვე</button>
+          <button class="bog-segment" role="radio" aria-checked="false">6 თვე</button>
+        </div>
+        <div class="bog-donut" data-values="270,270,584" data-colors="var(--badge-loyalty-royal-purple-layer-02),var(--badge-loyalty-vivid-orange-layer-02),var(--badge-loyalty-ice-blue-layer-02)">
+          <div class="bog-donut__center"><span class="bog-donut__label">სულ დაზოგე</span><span class="bog-donut__value">1,224.00 ₾</span></div>
+        </div>
+        <div class="pg-legend">
+          <div class="pg-legend__item"><span class="pg-legend__dot" style="background:var(--badge-loyalty-royal-purple-layer-02)"></span><span class="pg-legend__label">ქეშბექი</span><span class="pg-legend__value">270.00 ₾</span></div>
+          <div class="pg-legend__item"><span class="pg-legend__dot" style="background:var(--badge-loyalty-vivid-orange-layer-02)"></span><span class="pg-legend__label">PLUS ქულა</span><span class="pg-legend__value">270.00 ₾</span></div>
+          <div class="pg-legend__item"><span class="pg-legend__dot" style="background:var(--badge-loyalty-ice-blue-layer-02)"></span><span class="pg-legend__label">MR ქულა</span><span class="pg-legend__value">584.00 ₾</span></div>
+        </div>
+      </div>
+
+      <section class="bog-section" data-slot>
+        <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title">ბოლოს ნანახი</h2></div><button class="bog-btn" data-type="neutral" data-size="small">ყველა</button></header>
+        <div class="pg-hscroll">
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/7938b.png" alt="" style="object-position:bottom"><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="plus">2X PLUS</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/e6f56.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/b684a.png" alt=""><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="mr">5X MR</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/0b373.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/25bfd.png" alt=""><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="sale">25% Discount</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/753c0.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/0d436.png" alt="" style="object-position:bottom"><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="cashback">Cashback</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/4c6d8.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/dc6ea.png" alt=""><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="mr">5X MR</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/58501.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/afcf6.png" alt=""><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="other">Other</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/ccdce.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/5a1cc.png" alt="" style="object-position:bottom"><span class="bog-feature__offer" data-brand><span class="bog-feature__offer-label" data-status="plus">2X PLUS</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/2733d.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <a class="bog-feature" href="#" data-size="small"><span class="bog-feature__media"><img src="assets/offers2/f4a8c.png" alt="" style="object-position:bottom"><span class="bog-feature__offer"><span class="bog-feature__offer-label" data-status="sale">25% Discount</span></span></span><span class="bog-feature__info"><span class="bog-media-circle" data-size="32"><img src="assets/offers2/89e21.png" alt=""></span><span class="bog-feature__text"><span class="bog-feature__title">Brand Title</span><span class="bog-feature__desc">Category</span></span></span></a>
+          <div class="pg-more"><button class="bog-icon-btn" data-type="neutral-ghost" data-size="small" aria-label="More"><span class="bog-icon" data-icon="chevron-right"></span></button></div>
+        </div>
+      </section>
+      </main>
+      <!-- Figma Lifestyle Offers 11868:26132 "Offers - Filter Active (1)": the sections give way to a
+           2-column grid of results; a pulled row (or its ყველა) and the filter sheet both lead here -->
+      <div class="pg-results" hidden><div class="pg-results__grid"></div></div>
+    </div>
+  </div>
+
+  <div class="screen__top">
+    <header class="bog-navbar">
+      <div class="bog-statusbar"></div>
+      <div class="bog-navbar__header">
+        <button class="bog-icon-btn" data-type="neutral" aria-label="QR"><span class="bog-icon" data-size="24" style="--icon:url(../../prototypes/bog-pages/assets/icons/qr.svg)"></span></button>
+        <div class="bog-navbar__titles"><h1 class="bog-navbar__title">შეთავაზებები</h1></div>
+        <div class="bog-navbar__actions"><button class="bog-icon-btn" data-type="neutral" aria-label="Contact us"><span class="bog-icon" data-size="24" style="--icon:url(../../prototypes/bog-pages/assets/icons/contact-us.svg)"></span></button></div>
+      </div>
+    </header>
+  </div>
+  <!-- Figma Lifestyle Offers 11868:27491 "Company Page - Default": opens from any offer card (App Store-style) -->
+  <div class="pg-op" hidden>
+    <div class="pg-op__dim"></div>
+    <article class="pg-op__page" role="dialog" aria-modal="true" aria-labelledby="pg-op-title">
+      <div class="pg-op__scroll">
+        <div class="pg-op__hero"><img class="pg-op__hero-img" src="" alt=""></div>
+        <div class="pg-op__body">
+          <div class="bog-list-item pg-op__brand">
+            <span class="bog-media-circle" data-size="40"><img class="pg-op__logo" src="" alt=""></span>
+            <span class="bog-list-item__content"><span class="bog-list-item__label" id="pg-op-title">Domino</span><span class="bog-list-item__subtitle pg-op__cat">სახლი</span></span>
+            <span class="pg-op__ctas">
+              <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="Website"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/detail/041d9.svg)"></span></button>
+              <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="Call"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/detail/84b1b.svg)"></span></button>
+              <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="Info"><span class="bog-icon" data-icon="info"></span></button>
+            </span>
+          </div>
+          <div class="pg-op__about">
+            <div class="pg-op__badges"><span class="bog-loyalty-badge" data-type="solo" data-contrast="high">SOLO</span><span class="bog-loyalty-badge pg-op__badge" data-type="cashback" data-contrast="high">50% Cashback</span></div>
+            <p class="pg-op__text">15 - 23 ივნისის ჩათვლით შეიძინე iPhone-ის შერჩეული მოდელები ALTA-ში, ონლაინ ისე ფიზიკურ ობიქტებში და დაიბრუნე გადახდილი თანხა შეძენილი მოდელის მიხედვით, მაქსიმუმ 300 ლარი</p>
+            <div class="pg-op__note"><p class="pg-op__note-title">გაითვალისწინე</p><p class="pg-op__text">ქეშბექი ბრუნდება აქციის დასრულებიდან 5 სამუშაო დღეში და არის მაქს. 300 ₾</p></div>
+          </div>
+          <section class="bog-section pg-op__more">
+            <header class="bog-section__header"><div class="bog-section__heading"><h2 class="bog-section__title pg-op__more-title">Domino-ს სხვა შეთავაზებები</h2></div></header>
+            <div class="bog-accordion">
+              <details class="bog-accordion__item"><summary class="bog-accordion__header"><span class="bog-accordion__lead"><span class="bog-icon-holder pg-op__plus" data-size="24"><span class="bog-icon" data-size="12" style="--icon:url(../../prototypes/bog-pages/assets/detail/52a20.svg)"></span></span></span><span class="bog-accordion__titles"><span class="bog-accordion__title">15X PLUS ქულა</span></span></summary><div class="bog-accordion__content"><p>ყოველ 1 ₾-ზე დაგერიცხება 15 PLUS ქულა აქციის მოქმედების პერიოდში.</p></div></details>
+            </div>
+            <div class="pg-op__cards">
+              <button type="button" class="bog-action-card" data-layout="column" data-fill="purple"><span class="bog-media-circle" data-size="40"><img src="assets/detail/92eb1.png" alt=""></span><span class="bog-action-card__content"><span class="bog-action-card__text">ნაწილ-ნაწილ</span></span></button>
+              <button type="button" class="bog-action-card" data-layout="column" data-fill="magenta"><span class="bog-media-circle" data-size="40"><img src="assets/detail/965cc.png" alt=""></span><span class="bog-action-card__content"><span class="bog-action-card__text">სასაჩუქრე ბარათები</span></span></button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="pg-op__nav">
+        <div class="bog-statusbar"></div>
+        <div class="pg-op__nav-row">
+          <button class="bog-icon-btn" data-type="white" data-size="small" aria-label="Notify me"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/detail/538fd.svg)"></span></button>
+          <button class="bog-icon-btn" data-type="white" data-size="small" aria-label="Close" data-op-close><span class="bog-icon" data-icon="close"></span></button>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="screen__tabbar">
+    <nav class="bog-tabbar" aria-label="Main">
+      <div class="bog-tabbar__bar">
+        <a class="bog-tabbar__item" href="home.html" data-page="home">Home</a>
+        <a class="bog-tabbar__item" href="my-space.html" data-page="my-space">My Space</a>
+        <a class="bog-tabbar__item" href="transactions.html" data-page="payments">Transactions</a>
+        <a class="bog-tabbar__item" href="offers.html" data-page="offers" aria-current="page">Offers</a>
+        <a class="bog-tabbar__item" href="hub.html" data-page="hub">Hub</a>
+      </div>
+    </nav>
+  </div>
+  <!-- Figma 20:7574 · Filters: Bottom Sheet, opened by the Filters button next to search -->
+  <div class="bog-sheet" id="offers-filter" hidden>
+    <div class="bog-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="offers-filter-title">
+      <header class="bog-sheet__nav">
+        <div class="bog-sheet__heading"><h2 class="bog-sheet__title" id="offers-filter-title">ფილტრი</h2></div>
+      </header>
+      <div class="bog-sheet__content pg-filter">
+        <section class="pg-filter__section">
+          <h3 class="pg-filter__title">ტიპი</h3>
+          <div class="bog-chip-group" data-wrap><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button></div>
+        </section>
+        <section class="pg-filter__section">
+          <h3 class="pg-filter__title">კატეგორია</h3>
+          <div class="pg-filter__groups"><div class="bog-chip-group" data-wrap><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button></div><div class="bog-chip-group" data-wrap><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button></div></div>
+        </section>
+        <section class="pg-filter__section">
+          <h3 class="pg-filter__title">ბრენდი</h3>
+          <div class="bog-select" data-sheet-title="ბრენდი"><button type="button" class="bog-select__box"><span class="bog-select__text"><span class="bog-select__label">აირჩიე ბრენდები</span><span class="bog-select__value"></span></span><span class="bog-select__chevron"></span></button><select class="bog-select__native" name="brand"><option value=""></option><option value="Spar">Spar</option><option value="Smart">Smart</option><option value="Wendy's">Wendy's</option><option value="Biblusi">Biblusi</option><option value="Gulf">Gulf</option></select></div>
+        </section>
+        <section class="pg-filter__section">
+          <h3 class="pg-filter__title">ლოკაცია</h3>
+          <div class="bog-select" data-sheet-title="ლოკაცია"><button type="button" class="bog-select__box"><span class="bog-select__text"><span class="bog-select__label">აირჩიე ლოკაციები</span><span class="bog-select__value"></span></span><span class="bog-select__chevron"></span></button><select class="bog-select__native" name="location"><option value=""></option><option value="თბილისი">თბილისი</option><option value="ბათუმი">ბათუმი</option><option value="ქუთაისი">ქუთაისი</option><option value="რუსთავი">რუსთავი</option></select></div>
+        </section>
+        <section class="pg-filter__section">
+          <h3 class="pg-filter__title">ბარათები</h3>
+          <div class="pg-filter__groups"><div class="bog-chip-group" data-wrap><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button></div><div class="bog-chip-group" data-wrap><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button></div></div>
+        </section>
+        <section class="pg-filter__section">
+          <h3 class="pg-filter__title">მოქმედების ვადა</h3>
+          <div class="bog-chip-group" data-wrap><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button><button type="button" class="bog-chip" data-type="filter" aria-pressed="false">Chip text</button></div>
+        </section>
+      </div>
+      <div class="bog-sheet__bar">
+        <button class="bog-btn" data-type="primary" data-width="fill" data-sheet-close>გაფილტვრა</button>
+        <button class="bog-btn" data-type="ghost" data-width="fill" data-filter-clear>გასუფთავება</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

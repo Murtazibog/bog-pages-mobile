@@ -1,0 +1,36 @@
+/* ==========================================================================
+   BOG UI — Icon slot (shared by all components)
+   16×16, takes the parent's text color. Figma default: "Icon Placeholder".
+   ========================================================================== */
+
+/* Recolors automatically.
+   Library icon: <span class="bog-icon" data-icon="close"></span> (any file in bog-ui/icons/, via bog-ui.js)
+   Custom icon:  <span class="bog-icon" style="--icon: url(assets/icons/my.svg)"></span>, path relative to the
+   page or your own CSS — bog-ui.js resolves it (CSS alone would look in bog-ui/components/). */
+.bog-icon {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon, var(--bog-i-placeholder)) center / contain no-repeat;
+          mask: var(--icon, var(--bog-i-placeholder)) center / contain no-repeat;
+}
+
+
+/* Built-in icons: <span class="bog-icon" data-icon="close"></span> */
+.bog-icon[data-icon="close"] {
+  -webkit-mask-image: var(--bog-i-close);
+          mask-image: var(--bog-i-close);
+}
+.bog-icon[data-icon="plus"]       { -webkit-mask-image: var(--bog-i-plus-16);    mask-image: var(--bog-i-plus-16); }
+.bog-icon[data-icon="minus"]      { -webkit-mask-image: var(--bog-i-minus);      mask-image: var(--bog-i-minus); }
+.bog-icon[data-icon="eye"]        { -webkit-mask-image: var(--bog-i-eye);        mask-image: var(--bog-i-eye); }
+.bog-icon[data-icon="eye-hidden"] { -webkit-mask-image: var(--bog-i-eye-hidden); mask-image: var(--bog-i-eye-hidden); }
+.bog-icon[data-icon="chevron-down"]  { -webkit-mask-image: var(--bog-i-chevron-down);  mask-image: var(--bog-i-chevron-down); }
+.bog-icon[data-icon="chevron-right"] { -webkit-mask-image: var(--bog-i-chevron-right); mask-image: var(--bog-i-chevron-right); }
+.bog-icon[data-icon="retry"]         { -webkit-mask-image: var(--bog-i-retry-16);      mask-image: var(--bog-i-retry-16); }
+.bog-icon[data-icon="chevron-left"]  { -webkit-mask-image: var(--bog-i-chevron-left);  mask-image: var(--bog-i-chevron-left); }
+.bog-icon[data-icon="chat"]          { -webkit-mask-image: var(--bog-i-chat);          mask-image: var(--bog-i-chat); }
+.bog-icon[data-icon="search"]        { -webkit-mask-image: var(--bog-i-search-16);     mask-image: var(--bog-i-search-16); }
+.bog-icon[data-icon="upload"]        { -webkit-mask-image: var(--bog-i-upload-16);     mask-image: var(--bog-i-upload-16); }

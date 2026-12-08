@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home — BOG</title>
+<link rel="stylesheet" href="../../bog-ui/bog-ui.css">
+<link rel="stylesheet" href="pages.css">
+<script src="../../bog-ui/bog-ui.js" defer></script>
+<script src="ill.js" defer></script>
+<script src="pages.js" defer></script>
+</head>
+<body>
+<!-- Figma 1:12141 "New elevation & style" -->
+<div class="screen" data-page="home" data-loading>
+  <div class="screen__bg"></div>
+
+  <div class="screen__body">
+    <!-- Pull to refresh. data-ptr-slot holds the indicator: for now the bog-ui Loading Spinner.
+         To use a Lottie, put the player in the slot instead and listen to the slot's events
+         (ptr:pull, ptr:refresh, ptr:done); see "Pull to refresh" in pages.js. -->
+    <div class="pg-ptr" data-ptr aria-hidden="true">
+      <div class="pg-ptr__slot" data-ptr-slot>
+        <div class="bog-spinner" data-size="small"><span class="bog-spinner__ring"></span></div>
+      </div>
+    </div>
+    <!-- Top: Stories + Hero / Account Section -->
+    <div class="pg-stack" style="gap:16px">
+      <div class="pg-stories" data-slot>
+        <div class="pg-story">
+          <div class="pg-story__thumb"><img src="assets/img/story-thumb-1.png" alt=""><div class="pg-story__badge" data-color="magenta"><span>25%</span><span>ფასდაკლება</span></div></div>
+          <div class="pg-story__brand"><span class="bog-media-circle" data-size="24"><img src="assets/img/story-logo-1.png" alt=""></span><span>Dressup</span></div>
+        </div>
+        <div class="pg-story" data-variant="title">
+          <div class="pg-story__thumb"><img src="assets/img/story-thumb-2.png" alt=""></div>
+          <span class="pg-story__star"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/icons/star-16.svg)"></span></span>
+          <div class="pg-story__title">Story Cover Title of 30 Characters</div>
+        </div>
+        <div class="pg-story">
+          <div class="pg-story__thumb"><img src="assets/img/story-thumb-3.png" alt=""><div class="pg-story__badge" data-color="orange"><span>5X</span><span>PLUS ქულა</span></div></div>
+          <div class="pg-story__brand"><span class="bog-media-circle" data-size="24"><img src="assets/img/story-logo-2.png" alt=""></span><span>Dressup</span></div>
+        </div>
+        <div class="pg-story">
+          <div class="pg-story__thumb"><img src="assets/img/story-thumb-1.png" alt=""><div class="pg-story__badge" data-color="blue"><span>5X</span><span>MR ქულა</span></div></div>
+          <div class="pg-story__brand"><span class="bog-media-circle" data-size="24"><img src="assets/img/story-logo-3.png" alt=""></span><span>Dressup</span></div>
+        </div>
+        <div class="pg-story" data-unseen>
+          <div class="pg-story__thumb"><img src="assets/img/story-thumb-1.png" alt=""><div class="pg-story__badge" data-color="magenta"><span>25%</span><span>ფასდაკლება</span></div></div>
+          <div class="pg-story__brand"><span class="bog-media-circle" data-size="24"><img src="assets/img/story-logo-1.png" alt=""></span><span>Dressup</span></div>
+        </div>
+      </div>
+
+      <div class="pg-balance" data-slot>
+        <div class="pg-balance__titles">
+          <span class="pg-balance__label">ხელმისაწვდომი თანხა</span>
+          <span class="pg-balance__value">1030.64 ₾</span>
+        </div>
+        <button class="bog-icon-btn" data-type="neutral" data-size="small" aria-label="Hide balance" aria-pressed="false" data-hide-balance><span class="bog-icon" data-icon="eye-hidden"></span></button>
+      </div>
+
+      <div class="pg-account-slider" data-slot>
+        <div class="pg-account" aria-label="Accounts">
+        <div class="pg-account__card" data-color="blue">
+          <div class="pg-account__row">
+            <img class="pg-account__art" src="assets/img/card-tbilisi-sky.png" alt="MC Standard Tbilisi Sky">
+            <img src="../../bog-ui/assets/pay/mastercard.svg" width="26" height="16" alt="Mastercard">
+          </div>
+          <div>
+            <p class="pg-account__name">უნივერსალური ანგარიში</p>
+            <p class="pg-account__amount">1030.64 ₾</p>
+          </div>
+          <div class="pg-account__currs"><span>970.29 ₾</span><span>16.34 $</span><span data-empty>0.00 €</span><span data-empty>0.00 £</span></div>
+        </div>
+        <div class="pg-account__card" data-color="gold">
+          <div class="pg-account__row">
+            <span class="bog-card-art" data-size="40" aria-label="MC Gold"></span>
+            <img src="../../bog-ui/assets/pay/mastercard.svg" width="26" height="16" alt="Mastercard">
+          </div>
+          <div>
+            <p class="pg-account__name">ოქროს ბარათი</p>
+            <p class="pg-account__amount">2,418.00 ₾</p>
+          </div>
+          <div class="pg-account__currs"><span>2,100.00 ₾</span><span>118.50 $</span><span data-empty>0.00 €</span><span data-empty>0.00 £</span></div>
+        </div>
+        <div class="pg-account__card" data-color="purple">
+          <div class="pg-account__row">
+            <span class="bog-card-art" data-size="40" aria-label="Visa Business"></span>
+            <img src="../../bog-ui/assets/pay/mastercard.svg" width="26" height="16" alt="Mastercard">
+          </div>
+          <div>
+            <p class="pg-account__name">ბიზნეს ანგარიში</p>
+            <p class="pg-account__amount">540.75 ₾</p>
+          </div>
+          <div class="pg-account__currs"><span>540.75 ₾</span><span data-empty>0.00 $</span><span data-empty>0.00 €</span><span data-empty>0.00 £</span></div>
+        </div>
+        </div>
+        <div class="bog-dots" data-count="3" data-current="1" aria-label="Accounts"></div>
+      </div>
+
+      <div class="pg-actions" data-slot>
+        <div class="bog-action-item pg-accent"><button type="button" class="bog-action-item__main"><span class="bog-action-item__circle"><span class="bog-icon" data-size="24" style="--icon:url(../../prototypes/bog-pages/assets/icons/utility.svg)"></span></span><span class="bog-action-item__label">გადახდა</span></button></div>
+        <div class="bog-action-item pg-accent"><button type="button" class="bog-action-item__main"><span class="bog-action-item__circle"><span class="bog-icon" data-size="24" style="--icon:url(../../prototypes/bog-pages/assets/icons/transfer-own.svg)"></span></span><span class="bog-action-item__label">საკუთარ ანგარიშზე</span></button></div>
+        <div class="bog-action-item pg-accent"><button type="button" class="bog-action-item__main"><span class="bog-action-item__circle"><span class="bog-icon" data-size="24" style="--icon:url(../../prototypes/bog-pages/assets/icons/transfer-other.svg)"></span></span><span class="bog-action-item__label">სხვასთან გადარიცხვა</span></button></div>
+      </div>
+    </div>
+
+    <!-- Sections: widgets -->
+    <div class="pg-widgets">
+      <article class="bog-widget" data-slot>
+        <header class="bog-section__header"><a class="bog-section__heading" href="#"><h2 class="bog-section__title">ლოიალურობა</h2></a></header>
+        <div class="bog-widget__content">
+          <div class="bog-list" data-divider>
+            <div class="bog-list-item">
+              <span class="bog-media-circle" data-size="40"><img src="assets/img/plus-logo.png" alt=""></span>
+              <span class="bog-list-item__content"><span class="bog-list-item__label">PLUS ქულა</span></span>
+              <span class="bog-list-item__end"><span class="bog-list-item__value">19,642 PLUS</span><span class="bog-list-item__value-sub">49.10 ₾</span></span>
+            </div>
+            <div class="bog-list-item">
+              <span class="bog-media-circle" data-size="40"><img src="assets/img/mr-logo.png" alt=""></span>
+              <span class="bog-list-item__content"><span class="bog-list-item__label">MR ქულა</span></span>
+              <span class="bog-list-item__end"><span class="bog-list-item__value">90,780 MR</span><span class="bog-list-item__value-sub">605.20 ₾</span></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bog-widget" data-slot>
+        <header class="bog-section__header">
+          <a class="bog-section__heading" href="#"><h2 class="bog-section__title">ინვესტიციები</h2></a>
+          <div class="bog-segmented pg-segmented-sm" data-size="small" role="radiogroup" aria-label="Period" data-period>
+            <button class="bog-segment" role="radio" aria-checked="true">დღეს</button>
+            <button class="bog-segment" role="radio" aria-checked="false">სულ</button>
+          </div>
+        </header>
+        <div class="bog-widget__content">
+          <div class="pg-invest-head"><b>1,950.89 $</b><span class="pg-up"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/icons/price-up-16.svg)"></span><span class="pg-num" data-today="$89.48 (3.12%)" data-total="$412.35 (26.81%)">$89.48 (3.12%)</span></span></div>
+          <div class="bog-list">
+            <div class="bog-list-item">
+              <span class="bog-media-circle" data-size="40"><img src="assets/img/spy.png" alt=""></span>
+              <span class="bog-list-item__content"><span class="bog-list-item__label">SPY</span><span class="bog-list-item__subtitle">1 აქცია</span></span>
+              <span class="bog-list-item__end"><span class="bog-list-item__value">51.12 $</span><span class="bog-list-item__value-sub pg-up"><span class="bog-icon" data-icon="price-up-12" data-size="12"></span><span class="pg-num" data-today="0.12$ (0.01%)" data-total="8.40$ (19.66%)">0.12$ (0.01%)</span></span></span>
+            </div>
+            <div class="bog-list-item">
+              <span class="bog-media-circle" data-size="40"><img src="assets/img/goog.png" alt=""></span>
+              <span class="bog-list-item__content"><span class="bog-list-item__label">GOOG</span><span class="bog-list-item__subtitle">1.62 აქცია</span></span>
+              <span class="bog-list-item__end"><span class="bog-list-item__value">121.32 $</span><span class="bog-list-item__value-sub pg-up"><span class="bog-icon" data-icon="price-up-12" data-size="12"></span><span class="pg-num" data-today="0.12$ (0.01%)" data-total="23.07$ (23.48%)">0.12$ (0.01%)</span></span></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bog-widget" data-slot>
+        <header class="bog-section__header">
+          <a class="bog-section__heading" href="#"><h2 class="bog-section__title">ბოლო ტრანზაქციები</h2><p class="bog-section__desc">The most popular cryptocurrencies by market capitalization</p></a>
+        </header>
+        <div class="bog-widget__content" style="gap:8px">
+          <div class="pg-date"><span>დღეს</span><span>+1,099.08 ₾</span></div>
+          <div class="bog-list" data-divider>
+            <div class="bog-list-item">
+              <span class="bog-icon-holder" data-size="40" data-type="outline"><span class="bog-icon" data-icon="plus"></span></span>
+              <span class="bog-list-item__content"><span class="bog-list-item__label">Deposit funds</span><span class="bog-list-item__subtitle">Transfers between own accounts</span></span>
+              <span class="bog-list-item__end"><span class="bog-list-item__value pg-success">1,272.00 ₾</span></span>
+            </div>
+            <div class="bog-list-item">
+              <span class="bog-icon-holder" data-size="40" data-type="outline"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/icons/conversion-20.svg);width:20px;height:20px"></span></span>
+              <span class="bog-list-item__content"><span class="bog-list-item__label">Automatic conversion</span><span class="bog-list-item__subtitle">Conversion</span></span>
+              <span class="bog-list-item__end"><span class="bog-list-item__value pg-success">5.99 $</span></span>
+            </div>
+            <div class="bog-list-item">
+              <span class="bog-media-circle" data-size="40"><img src="assets/img/nikora.png" alt=""></span>
+              <span class="bog-list-item__content"><span class="bog-list-item__label">Nikora</span><span class="bog-list-item__subtitle">Supermarkets</span></span>
+              <span class="bog-list-item__end"><span class="bog-list-item__value">-125.00 ₾</span><span class="bog-list-item__value-sub">+235 Plus points</span></span>
+            </div>
+            <div class="bog-list-item">
+              <span class="bog-icon-holder pg-shop" data-size="40"><img src="assets/icons/grocery.svg" width="22" height="22" alt=""></span>
+              <span class="bog-list-item__content"><span class="bog-list-item__label">Chamomile retail</span><span class="bog-list-item__subtitle">Supermarkets</span></span>
+              <span class="bog-list-item__end"><span class="bog-list-item__value">-47.92 ₾</span><span class="bog-list-item__value-sub">+119 Plus points</span></span>
+            </div>
+            <div class="bog-list-item">
+              <span class="bog-media-circle" data-size="40"><img src="assets/img/tamar.png" alt=""></span>
+              <span class="bog-list-item__content"><span class="bog-list-item__label">Tamar Zarnadze</span><span class="bog-list-item__subtitle">Transfers</span></span>
+              <span class="bog-list-item__end"><span class="bog-list-item__value">-126.00 ₾</span></span>
+            </div>
+          </div>
+        </div>
+        <footer class="bog-widget__footer"><a class="bog-btn" data-type="neutral" data-size="small" data-width="fill" href="#">See all</a></footer>
+      </article>
+
+      <a class="bog-action-card" href="#" data-slot>
+        <span class="pg-ill" data-ill="settings"></span>
+        <span class="bog-action-card__content">
+          <span class="bog-action-card__title">მოირგე მთავარი გვერდი</span>
+          <span class="bog-action-card__text">შეგიძლია შენი პროდუქტები დამალო ან გამოაჩინო</span>
+        </span>
+        <span class="bog-action-card__chevron"></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="screen__top">
+    <header class="bog-navbar">
+      <div class="bog-statusbar"></div>
+      <div class="bog-navbar__header">
+        <button class="bog-icon-btn" data-type="neutral" aria-label="QR"><span class="bog-icon" data-size="24" style="--icon:url(../../prototypes/bog-pages/assets/icons/qr.svg)"></span></button>
+        <div class="bog-navbar__titles"></div>
+        <div class="bog-navbar__actions">
+          <button class="bog-icon-btn" data-type="neutral" aria-label="Search and menu"><span class="bog-icon" data-size="24" style="--icon:url(../../prototypes/bog-pages/assets/icons/search-menu.svg)"></span></button>
+          <button class="bog-icon-btn" data-type="neutral" aria-label="Contact us"><span class="bog-icon" data-size="24" style="--icon:url(../../prototypes/bog-pages/assets/icons/contact-us.svg)"></span></button>
+          <span class="pg-profile"><span class="bog-avatar" data-size="40"><img src="assets/img/profile.png" alt="Profile"></span><span class="pg-profile__badge"><img src="assets/icons/solo.svg" alt=""></span></span>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="screen__tabbar">
+    <nav class="bog-tabbar" aria-label="Main">
+      <div class="bog-tabbar__bar">
+        <a class="bog-tabbar__item" href="home.html" data-page="home" aria-current="page">Home</a>
+        <a class="bog-tabbar__item" href="my-space.html" data-page="my-space">My Space</a>
+        <a class="bog-tabbar__item" href="transactions.html" data-page="payments">Transactions</a>
+        <a class="bog-tabbar__item" href="offers.html" data-page="offers">Offers</a>
+        <a class="bog-tabbar__item" href="hub.html" data-page="hub">Hub</a>
+      </div>
+    </nav>
+  </div>
+</div>
+</body>
+</html>
