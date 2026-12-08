@@ -69,6 +69,15 @@
       // bog-ui.js also moves aria-current on tap : put it back
       setTimeout(sync);
     }));
+    // Icons on pages that start hidden can miss their first paint on a cold load:
+    // load every icon file once, then set each icon's style again so it repaints.
+    const iconEls = [...phone.querySelectorAll('[style*="--icon"]')];
+    const iconUrls = [...new Set(iconEls.map((el) => (el.getAttribute("style").match(/url\(["']?([^"')]+)/) || [])[1]).filter(Boolean))];
+    Promise.all(iconUrls.map((u) => new Promise((ok) => { const i = new Image(); i.onload = i.onerror = ok; i.src = u; })))
+      .then(() => {
+        iconEls.forEach((el) => { el.style.webkitMaskImage = "none"; el.style.maskImage = "none"; });
+        requestAnimationFrame(() => requestAnimationFrame(() => iconEls.forEach((el) => { el.style.removeProperty("-webkit-mask-image"); el.style.removeProperty("mask-image"); })));
+      });
     BOGIll.render(phone);
     if (BOG.fixIcons) BOG.fixIcons(phone);
     if (BOG.donut) phone.querySelectorAll(".bog-donut").forEach(BOG.donut);
