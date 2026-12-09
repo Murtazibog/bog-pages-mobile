@@ -11,16 +11,16 @@
 <script src="pages.js" defer></script>
 </head>
 <body>
-<!-- Figma 33:41272 "Hub - SOLO" -->
+<!-- Figma 35:42489 "Hub - SOLO" -->
 <div class="screen" data-page="hub" data-loading>
   <div class="screen__bg"></div>
   <div class="screen__body">
     <div class="pg-space">
       <a class="bog-action-card pg-hub__profile" href="#" data-slot>
-        <span class="bog-media-circle" data-size="48"><img src="assets/hub/imgImage.png" alt=""></span>
+        <span class="bog-media-circle" data-size="56"><img src="assets/hub2/imgThumbnail1.png" alt=""></span>
         <span class="bog-action-card__content">
-          <span class="bog-action-card__title">ნინო გიორგაძე</span>
-          <span class="bog-action-card__extra"><span class="bog-loyalty-badge" data-type="solo">SOLO CLUB</span></span>
+          <span class="bog-action-card__title">დავით ღვედაშვილი</span>
+          <span class="bog-action-card__extra"><span class="bog-loyalty-badge pg-hub__solo" data-type="solo">SOLO</span></span>
         </span>
         <span class="bog-action-card__chevron"></span>
       </a>
@@ -34,182 +34,154 @@
         <button type="button" class="bog-search__cancel">Cancel</button>
       </div>
 
-      <!-- Mini widgets: no bog-ui component yet (flagged) -->
-      <div class="pg-hub__widgets" data-slot>
-        <a class="pg-hub__widget" data-tone="green" href="#">
-          <span class="pg-hub__widget-title"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub/imgExchangeRates.svg)"></span>ვალუტის კურსი</span>
-          <span class="pg-hub__widget-row">
-            <span class="bog-flag" data-size="16"><img src="../../bog-ui/assets/flags/us.svg" alt=""></span>
-            <span class="pg-hub__code">USD</span>
-            <span class="pg-hub__rate"><span class="bog-icon" data-size="12" style="--icon:url(../../prototypes/bog-pages/assets/hub/imgPriceDown.svg)"></span>2.5898</span>
-          </span>
+      <div class="pg-hub__cards" data-slot>
+        <a class="bog-action-card" href="#">
+          <span class="bog-icon-holder" data-size="40"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgExchangeRates.svg);color:var(--decorative-green-layer-02)"></span></span>
+          <span class="bog-action-card__content"><span class="bog-action-card__title">ვალუტის კურსი</span></span>
         </a>
-        <a class="pg-hub__widget" data-tone="orange" href="#">
-          <span class="pg-hub__widget-title"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub/imgPfm.svg)"></span>ფინან. მენეჯერი</span>
-          <span class="pg-hub__budget">
-            <span class="pg-hub__bar" style="--value:39.4%"></span>
-            <span class="pg-hub__widget-row"><span>1,970.23₾</span><span>5000.00₾</span></span>
-          </span>
+        <a class="bog-action-card" href="#">
+          <span class="bog-icon-holder" data-size="40"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgPfm.svg);color:var(--decorative-teal-layer-02)"></span></span>
+          <span class="bog-action-card__content"><span class="bog-action-card__title">ფინანსური მენეჯერი</span></span>
         </a>
       </div>
 
-      <section class="pg-section pg-hub__products">
+      <section class="pg-section">
         <h2 class="pg-head" data-slot>პროდუქტები</h2>
         <div class="bog-action-items pg-hub__row" data-slot>
-          <div class="bog-action-item">
+          <div class="bog-action-item" data-type="secondary" style="--_icon:var(--decorative-green-layer-02)">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage1.png" alt=""></span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgLoan.svg)"></span></span>
               <span class="bog-action-item__label">სესხი</span>
             </button>
           </div>
-          <div class="bog-action-item">
+          <div class="bog-action-item" data-type="secondary" style="--_icon:var(--brand-retail-secondary-01)">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage2.png" alt=""></span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgBnpl.svg)"></span></span>
               <span class="bog-action-item__label">ნაწილ-ნაწილ</span>
             </button>
           </div>
-          <div class="bog-action-item">
+          <div class="bog-action-item" data-type="secondary" style="--_icon:var(--brand-retail-secondary-02)">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage3.png" alt=""></span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgPaymentInstallment.svg)"></span></span>
               <span class="bog-action-item__label">გადახდის განვადება</span>
             </button>
           </div>
         </div>
         <div class="bog-action-items pg-hub__row" data-slot>
-          <div class="bog-action-item">
+          <div class="bog-action-item" data-type="secondary" style="--_icon:var(--decorative-warmgray-layer-02)">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage4.png" alt=""></span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgDeposit.svg)"></span></span>
               <span class="bog-action-item__label">ანაბარი</span>
             </button>
           </div>
-          <div class="bog-action-item">
+          <div class="bog-action-item" data-type="secondary" style="--_icon:#e69300">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage5.png" alt=""></span></span>
-              <span class="bog-action-item__label">საკრედიტო ბარათი</span>
-            </button>
-          </div>
-          <div class="bog-action-item">
-            <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage6.png" alt=""></span><span class="bog-action-item__badge">New</span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgDebitCard.svg)"></span></span>
               <span class="bog-action-item__label">ბარათი</span>
             </button>
           </div>
-        </div>
-        <div class="bog-action-items pg-hub__row" data-slot>
-          <div class="bog-action-item">
+          <div class="bog-action-item" data-type="secondary" style="--_icon:var(--decorative-cyan-layer-01)">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage7.png" alt=""></span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgCreditCard.svg)"></span><span class="bog-action-item__badge">New</span></span>
               <span class="bog-action-item__label">საკრედიტო ბარათი</span>
             </button>
           </div>
-          <div class="bog-action-item">
+        </div>
+        <div class="bog-action-items pg-hub__row" data-slot>
+          <div class="bog-action-item" data-type="secondary" style="--_icon:var(--decorative-green-layer-01)">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage8.png" alt=""></span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgPiggyBank.svg)"></span></span>
               <span class="bog-action-item__label">ყულაბა</span>
             </button>
           </div>
-          <div class="bog-action-item">
+          <div class="bog-action-item" data-type="secondary" style="--_icon:var(--brand-solo-primary-01)">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage9.png" alt=""></span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgIconOnlySolo.svg)"></span></span>
               <span class="bog-action-item__label">SOLO</span>
             </button>
           </div>
-        </div>
-        <div class="bog-action-items pg-hub__row" data-slot>
-          <div class="bog-action-item">
+          <div class="bog-action-item" data-type="secondary" style="--_icon:var(--decorative-orange-layer-01)">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage10.png" alt=""></span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgOffer.svg)"></span></span>
               <span class="bog-action-item__label">შეთავაზებები &amp; განაცხადები</span>
             </button>
           </div>
-          <div class="bog-action-item">
+        </div>
+        <div class="bog-action-items pg-hub__row" data-slot>
+          <div class="bog-action-item" data-type="secondary" style="--_icon:var(--decorative-cyan-layer-02)">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage11.png" alt=""></span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgChart.svg)"></span></span>
               <span class="bog-action-item__label">ინვესტიციები</span>
             </button>
           </div>
-          <div class="bog-action-item">
+          <div class="bog-action-item" data-type="secondary" style="--_icon:var(--decorative-purple-layer-02)">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage12.png" alt=""></span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgInsurance.svg)"></span></span>
               <span class="bog-action-item__label">დაზღვევა</span>
             </button>
           </div>
-        </div>
-        <div class="bog-action-items pg-hub__row" data-slot>
-          <div class="bog-action-item">
+          <div class="bog-action-item" data-type="secondary" style="--_icon:var(--decorative-magenta-layer-01)">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage13.png" alt=""></span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgGiftCards.svg)"></span></span>
               <span class="bog-action-item__label">სასაჩუქრე ბარათი</span>
             </button>
           </div>
-          <div class="bog-action-item">
+        </div>
+        <div class="bog-action-items pg-hub__row" data-slot>
+          <div class="bog-action-item" data-type="secondary" style="--_icon:var(--decorative-orange-layer-02)">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage14.png" alt=""></span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgAutomotive.svg)"></span></span>
               <span class="bog-action-item__label">მანქანა</span>
             </button>
           </div>
-          <div class="bog-action-item">
+          <div class="bog-action-item" data-type="secondary" style="--_icon:#e69300">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage15.png" alt=""></span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgTransportation.svg)"></span></span>
               <span class="bog-action-item__label">სამგზავრო ბარათი</span>
             </button>
           </div>
-        </div>
-        <div class="bog-action-items pg-hub__row" data-slot>
-          <div class="bog-action-item">
+          <div class="bog-action-item" data-type="secondary" style="--_icon:var(--decorative-green-layer-01)">
             <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage16.png" alt=""></span></span>
+              <span class="bog-action-item__circle"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgAutomaticPayment.svg)"></span></span>
               <span class="bog-action-item__label">ავტომატური დავალებები</span>
-            </button>
-          </div>
-          <div class="bog-action-item">
-            <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage17.png" alt=""></span></span>
-              <span class="bog-action-item__label">ლოიალურობა</span>
-            </button>
-          </div>
-          <div class="bog-action-item">
-            <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage18.png" alt=""></span></span>
-              <span class="bog-action-item__label">გადახდა</span>
-            </button>
-          </div>
-        </div>
-        <div class="bog-action-items pg-hub__row" data-slot>
-          <div class="bog-action-item">
-            <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage19.png" alt=""></span></span>
-              <span class="bog-action-item__label">გადარიცხვა</span>
-            </button>
-          </div>
-          <div class="bog-action-item">
-            <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage20.png" alt=""></span></span>
-              <span class="bog-action-item__label">სხვა ბანკიდან გადმოტანა</span>
-            </button>
-          </div>
-          <div class="bog-action-item">
-            <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage21.png" alt=""></span></span>
-              <span class="bog-action-item__label">გზავნილები</span>
-            </button>
-          </div>
-        </div>
-        <div class="bog-action-items pg-hub__row" data-slot>
-          <div class="bog-action-item">
-            <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage22.png" alt=""></span></span>
-              <span class="bog-action-item__label">თანხის მოთხოვნა</span>
-            </button>
-          </div>
-          <div class="bog-action-item">
-            <button type="button" class="bog-action-item__main">
-              <span class="bog-action-item__circle"><span class="bog-media-circle" data-size="56"><img src="assets/hub/imgImage23.png" alt=""></span></span>
-              <span class="bog-action-item__label">ბანკომატები და ფილიალები</span>
             </button>
           </div>
         </div>
       </section>
+
+      <section class="pg-section pg-hub__more">
+        <h2 class="pg-head" data-slot>მეტი</h2>
+        <div class="bog-list">
+        <a class="bog-list-item" href="#" data-slot>
+          <span class="bog-icon-holder" data-size="40" data-type="outline"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgPin.svg)"></span></span>
+          <span class="bog-list-item__content"><span class="bog-list-item__label">ბანკომატები და ფილიალები</span></span>
+          <span class="bog-list-item__chevron"></span>
+        </a>
+        <a class="bog-list-item" href="#" data-slot>
+          <span class="bog-icon-holder" data-size="40" data-type="outline"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgReferralPlus.svg)"></span></span>
+          <span class="bog-list-item__content"><span class="bog-list-item__label">მოწვევა</span></span>
+          <span class="bog-list-item__end"><span class="bog-status-badge" data-status="success" data-contrast="high" data-size="small">ახალი</span></span>
+          <span class="bog-list-item__chevron"></span>
+        </a>
+        <a class="bog-list-item" href="#" data-slot>
+          <span class="bog-icon-holder" data-size="40" data-type="outline"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgChat1.svg)"></span></span>
+          <span class="bog-list-item__content"><span class="bog-list-item__label">კონტაქტი</span></span>
+          <span class="bog-list-item__chevron"></span>
+        </a>
+        <a class="bog-list-item" href="#" data-slot>
+          <span class="bog-icon-holder" data-size="40" data-type="outline"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgSetting.svg)"></span></span>
+          <span class="bog-list-item__content"><span class="bog-list-item__label">პარამეტრები</span></span>
+          <span class="bog-list-item__chevron"></span>
+        </a>
+        <div class="bog-list-item" data-slot>
+          <span class="bog-icon-holder" data-size="40" data-type="outline"><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgInfo.svg)"></span></span>
+          <span class="bog-list-item__content"><span class="bog-list-item__label">ვერსია 7.2.6</span><span class="bog-list-item__subtitle">Your app is up to date</span></span>
+          
+        </div>
+        </div>
+      </section>
+
+      <button type="button" class="bog-btn pg-hub__logout" data-type="secondary" data-slot><span class="bog-icon" style="--icon:url(../../prototypes/bog-pages/assets/hub2/imgLogOut.svg)"></span>აპლიკაციიდან გასვლა</button>
     </div>
   </div>
 
@@ -218,10 +190,10 @@
       <div class="bog-statusbar"></div>
       <div class="bog-navbar__header">
         <button class="bog-icon-btn" data-type="neutral" aria-label="QR"><span class="bog-icon" data-size="24" style="--icon:url(../../prototypes/bog-pages/assets/icons/qr.svg)"></span></button>
-        <div class="bog-navbar__titles"></div>
+        <div class="bog-navbar__titles"><h1 class="bog-navbar__title">ჰაბი</h1></div>
         <div class="bog-navbar__actions">
           <button class="bog-icon-btn" data-type="neutral" aria-label="Notifications"><span class="bog-icon" data-size="24" style="--icon:url(../../prototypes/bog-pages/assets/hub/imgNotification.svg)"></span><span class="bog-notification-badge" data-status="negative"></span></button>
-          <button class="bog-icon-btn" data-type="neutral" aria-label="Chat"><span class="bog-icon" data-size="24" style="--icon:url(../../prototypes/bog-pages/assets/hub/imgChat.svg)"></span></button>
+          <button class="bog-icon-btn pg-mascot" data-type="neutral" aria-label="Assistant"><span class="pg-mascot__pic" data-lottie="assets/img/aiko.json"><img src="assets/img/mascot.png" alt=""></span></button>
         </div>
       </div>
     </header>

@@ -39,14 +39,32 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 .screen__top::before {
   content: "";
   position: absolute;
-  inset: 0 0 -16px;
+  inset: 0 0 -56px;                /* solid behind the nav bar plus 8 px, then a soft 48 px fade below it */
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(180deg, var(--_top, #fff) 57%, color-mix(in srgb, var(--_top, #fff) 40%, transparent));
+  background: var(--_top, #fff);
   -webkit-backdrop-filter: blur(8px);
           backdrop-filter: blur(8px);
-  -webkit-mask: linear-gradient(180deg, #000 70%, transparent);
-          mask: linear-gradient(180deg, #000 70%, transparent);
+  /* eased fade (more stops than a straight line, so it has no hard edge) */
+  --_fade: linear-gradient(180deg,
+    #000 calc(100% - 48px),
+    rgba(0, 0, 0, .92) calc(100% - 40px),
+    rgba(0, 0, 0, .75) calc(100% - 32px),
+    rgba(0, 0, 0, .5) calc(100% - 24px),
+    rgba(0, 0, 0, .27) calc(100% - 16px),
+    rgba(0, 0, 0, .1) calc(100% - 8px),
+    transparent 100%);
+  -webkit-mask: var(--_fade);
+          mask: var(--_fade);
+  /* follows the scroll position directly (no timer): 0 at the top, fully on after 16 px (pages.js sets --_nav) */
+  opacity: var(--_nav, 0);
+}
+/* During a page switch: no nav background on either page, no fade on it. The leaving page fades its
+   content out under the nav bar instead (same soft 48 px edge), so the new nav bar stays clean. */
+.screen[data-leaving] .screen__top::before { opacity: 0; }
+.screen[data-leaving] .screen__body {
+  -webkit-mask: linear-gradient(180deg, transparent 96px, #000 144px);
+          mask: linear-gradient(180deg, transparent 96px, #000 144px);
 }
 .screen[data-page="my-space"] .screen__top { --_top: #f6f8fa; }
 .screen__top .bog-navbar__header { gap: 10px; }
@@ -436,23 +454,48 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 .pg-ptr .bog-spinner { rotate: calc(var(--ptr-p, 0) * 270deg); }
 .pg-ptr:not([data-state="loading"]) .bog-spinner__ring { animation-play-state: paused; }
 
-/* ---- Hub (Figma 33:41272) ---- */
-.bog-action-card.pg-hub__profile { background: var(--layer-layer-02); box-shadow: none; }
-.pg-hub__products { gap: var(--spacing-gap-default); }
-.pg-hub__products .pg-hub__row + .pg-hub__row { margin-top: 8px; }
+/* ---- Hub (Figma 35:42489) ---- */
+.pg-hub__products, .pg-hub__more { gap: var(--spacing-gap-default); }
+.pg-hub__row + .pg-hub__row { margin-top: 8px; }
 .pg-hub__row .bog-action-item__label { overflow-wrap: normal; }
-/* Mini widgets — not in bog-ui yet. Tints have no token (Figma: rgba(79,209,86,.06) / rgba(255,142,66,.06)). */
-.pg-hub__widgets { display: flex; gap: 8px; }
-.pg-hub__widget { flex: 1 1 0; min-width: 0; min-height: 68px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: var(--radius-medium); color: var(--text-primary); text-decoration: none; }
-.pg-hub__widget[data-tone="green"]  { background: rgba(79, 209, 86, .06); }
-.pg-hub__widget[data-tone="orange"] { background: rgba(255, 142, 66, .06); }
-.pg-hub__widget-title { display: flex; align-items: center; gap: 6px; font-size: var(--label-small-size); line-height: 16px; font-weight: 600; }
-.pg-hub__widget-row { display: flex; align-items: center; gap: 8px; justify-content: space-between; font-size: var(--body-small-size); line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
-.pg-hub__code { flex: 1; font-size: 11px; line-height: 16px; }
-.pg-hub__rate { display: inline-flex; align-items: center; gap: 4px; color: var(--text-success); }
-.pg-hub__budget { display: flex; flex-direction: column; }
-.pg-hub__bar { position: relative; height: 2px; border-radius: 40px; background: var(--layer-alpha-02); overflow: hidden; }
-.pg-hub__bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--value); border-radius: 24px; background: var(--text-accent); }
-/* The Hub grid keeps three columns, so the short last row lines up on the left (as in Figma) */
+/* The Hub grid keeps three columns, so a short last row lines up on the left */
 .bog-action-items.pg-hub__row { display: grid; grid-template-columns: repeat(3, minmax(0, 109px)); justify-content: space-between; gap: 8px; }
 .bog-action-items.pg-hub__row > .bog-action-item { max-width: 109px; }
+/* Two Action Cards side by side */
+.pg-hub__cards { display: flex; gap: 12px; }
+.pg-hub__cards > .bog-action-card { flex: 1 1 0; min-width: 0; }
+/* Figma uses a SOLO-gold badge here (Status/accent_01 fill) */
+.bog-loyalty-badge.pg-hub__solo { background: var(--status-accent-01, #fff4e0); color: var(--brand-solo-primary-01); padding-inline: 8px; }
+.bog-loyalty-badge.pg-hub__solo::before { display: none; }
+.pg-hub__logout { width: 100%; }
+.pg-hub__cards > .bog-action-card { padding-inline: var(--spacing-padding-medium, 12px); }
+.pg-hub__cards .bog-action-card__title { white-space: normal; text-overflow: clip; overflow-wrap: normal; display: block; -webkit-line-clamp: unset; }
+
+/* Nav bar icon buttons — iOS glass look (44 × 44), as in the Figma nav bar
+   (Liquid Glass – Regular – Small; same family as the tab bar pill) */
+.screen__top .bog-navbar__header .bog-icon-btn {
+  width: 44px; height: 44px; min-width: 44px;
+  background:
+    radial-gradient(120% 120% at 50% 15%, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .6) 45%, rgba(226, 226, 229, .9) 100%),
+    rgba(247, 247, 247, .82);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+          backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .9),      /* top highlight */
+    inset 0 -1px 2px rgba(0, 0, 0, .04),
+    0 0 0 .75px #cfcfd1,                          /* hairline rim */
+    1.25px 0 0 -.75px #d0d0d0, -1.25px 0 0 -.75px #d0d0d0,
+    0 8px 16px rgba(0, 0, 0, .06);                /* soft drop shadow */
+  color: var(--icon-primary);
+}
+.screen__top .bog-navbar__header .bog-icon-btn:active { scale: .96; }
+/* Assistant (mascot) nav button: same glass button, the picture fills the middle */
+.screen__top .bog-navbar__header .pg-mascot { overflow: visible; }
+/* Figma 41:46189: a 24 × 23 crop of the picture */
+.pg-mascot__pic { position: relative; width: 24px; height: 23px; overflow: hidden; pointer-events: none; }
+.pg-mascot__pic > img { position: absolute; left: -12.65%; top: -3.24%; width: 121.91%; height: 108.4%; max-width: none; }
+/* Lottie canvas is 512 × 512; --aiko sets how big that square is drawn in the 44 px button */
+.pg-mascot__pic[data-playing] { overflow: visible; }
+.pg-mascot__anim { --aiko: 32px; position: absolute; left: 50%; top: 50%; width: var(--aiko); height: var(--aiko); translate: -50% -50%; display: block; }
+.pg-mascot__anim > svg { display: block; width: 100% !important; height: 100% !important; }
+.pg-mascot__pic[data-playing] > img { visibility: hidden; }

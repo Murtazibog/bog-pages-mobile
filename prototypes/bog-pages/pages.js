@@ -84,8 +84,8 @@
     Object.keys(b).forEach(function (k) {
       if (!stay[k]) list = list.concat(isTitle(k) ? [fade(b[k], 0, 1, 250, 150)] : popIn(b[k]));
     });
-    var t1 = from.querySelector(".screen__top"), t2 = to.querySelector(".screen__top");
-    list.push(fade(t1, 1, 0, 150, 0, "::before"), fade(t2, 0, 1, 250, 150, "::before"));
+    // The nav bar background is not faded here: it switches at once (see pageSwitch), so it never
+    // lags behind or lets the old page's content show under the nav bar.
     return list;
   }
   var seq = 0;
@@ -111,8 +111,15 @@
     opts = opts || {};
     var list = [];
     var body = to.querySelector(".screen__body");
-    if (body) body.scrollTop = 0;
     to.hidden = false;
+    if (body) body.scrollTop = 0;      // after un-hiding: a hidden page can't be scrolled
+    // Nav bar background: the new page starts at the top, so its background is off at once (no fade);
+    // the old page drops its background and instead fades its own content out under the nav bar
+    // ([data-leaving] in pages.css), so nothing shows through while it fades or slides away.
+    to.removeAttribute("data-scrolled");
+    to.style.setProperty("--_nav", 0);
+    to.removeAttribute("data-leaving");
+    if (from !== to) from.setAttribute("data-leaving", "");
     var id = ++seq;
     // only the latest switch may hide its old page (an earlier one may finish late)
     var hide = function () { if (id === seq && from !== to) { from.hidden = true; clear(from); releaseHold(); } };
@@ -143,6 +150,7 @@
   // Drop the fill-forwards leftovers so a hidden page is clean the next time it shows
   function clear(page) {
     page.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); });
+    page.removeAttribute("data-leaving");
   }
 
   // Stories and other sideways rows (.pg-actions[data-scroll]): a card scales with how much of it is inside the strip.
@@ -925,6 +933,57 @@
     clearTimeout(st.wheelT);
     st.wheelT = setTimeout(function () { ptrRelease(st); }, 150);
   }, { passive: false });
+
+  // Nav bar background: shown only while content is scrolled under the nav bar
+  // (sets data-scrolled on the .screen; the fade itself is .screen__top::before in pages.css)
+  document.addEventListener("scroll", function (e) {
+    var body = e.target;
+    if (!body.classList || !body.classList.contains("screen__body")) return;
+    var screen = body.closest(".screen");
+    if (!screen) return;
+    var k = Math.min(1, Math.max(0, body.scrollTop / 16));   // nav background, tied to the scroll
+    screen.style.setProperty("--_nav", k);
+    screen.toggleAttribute("data-scrolled", k > 0);
+  }, true);
+
+  // Character (Aiko) nav button: plays the Lottie in data-lottie with lottie-web.
+  // Until the animation is ready (or if the file or player can't load) the still picture stays.
+  var LOTTIE_SRC = "https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js";
+  var lottieReady = null;
+  function loadLottie() {
+    if (window.lottie) return Promise.resolve(window.lottie);
+    if (!lottieReady) lottieReady = new Promise(function (ok, fail) {
+      var s = document.createElement("script");
+      s.src = LOTTIE_SRC; s.async = true;
+      s.onload = function () { ok(window.lottie); };
+      s.onerror = fail;
+      document.head.appendChild(s);
+    });
+    return lottieReady;
+  }
+  function characters(root) {
+    [].forEach.call((root || document).querySelectorAll(".pg-mascot__pic[data-lottie]:not([data-lottie-on])"), function (box) {
+      box.setAttribute("data-lottie-on", "");
+      var url = new URL(box.getAttribute("data-lottie"), document.baseURI).href;   // pages and the previews share one folder
+      Promise.all([loadLottie(), fetch(url).then(function (r) { if (!r.ok) throw r; return r.json(); })])
+        .then(function (res) {
+          var holder = document.createElement("span");
+          holder.className = "pg-mascot__anim";
+          box.appendChild(holder);
+          var anim = res[0].loadAnimation({ container: holder, renderer: "svg", loop: true, autoplay: !still(), animationData: res[1],
+            rendererSettings: { preserveAspectRatio: "xMidYMid meet" } });
+          anim.addEventListener("DOMLoaded", function () { box.setAttribute("data-playing", ""); });
+        })
+        .catch(function () { /* keep the still picture */ });
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () { characters(document); });
+  // pages built later (index.html / app.html import them) are picked up on the next frame
+  var charQueued = false;
+  new MutationObserver(function () {
+    if (charQueued) return; charQueued = true;
+    requestAnimationFrame(function () { charQueued = false; characters(document); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
 
   window.BOGPages = { pageIn: pageIn, pageSwitch: pageSwitch, clear: clear, stories: stories, STEP: STEP };
 
