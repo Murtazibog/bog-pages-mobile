@@ -274,7 +274,6 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 }
 .pg-hscroll::-webkit-scrollbar { display: none; }
 .pg-hscroll > * { flex: none; }
-.pg-hscroll { position: relative; }   /* cards measure their offset from the row (edge scale, pages.js) */
 /* Rows snap so a card always lands at the left edge (16px in), like the native app's carousels */
 .pg-hscroll { scroll-snap-type: x mandatory; scroll-padding-inline: var(--spacing-layout-padding-sides); overscroll-behavior-x: contain; }
 .pg-hscroll > * { scroll-snap-align: start; }

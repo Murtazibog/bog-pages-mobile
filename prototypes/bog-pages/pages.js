@@ -153,7 +153,7 @@
     page.removeAttribute("data-leaving");
   }
 
-  // Stories and other sideways rows (.pg-actions[data-scroll], Offers .pg-hscroll): a card scales with how much of it is inside the strip.
+  // Stories and other sideways rows (.pg-actions[data-scroll]): a card scales with how much of it is inside the strip.
   // Fully in = 1; entering or leaving at either edge = down to 0.8, anchored on the side facing in.
   // Tied straight to the scroll position (no timer), smoothstep so it eases at both ends.
   var MIN = 0.8;
@@ -187,19 +187,10 @@
     [].forEach.call((root || document).querySelectorAll(".pg-account"), slider);
     // other sideways card rows (Offers): snap to a card; the mouse drag lands on one too
     [].forEach.call((root || document).querySelectorAll(".pg-hscroll"), function (row) {
-      if (row._bogDrag) return row._bogNoScale || storiesUpdate(row);
+      if (row._bogDrag) return;
       row._bogDrag = true;
       snapDrag(row);
       pullRow(row);
-      if (row.querySelector(":scope > .pg-hero")) { row._bogNoScale = true; return; }   // big top offers: no edge scale
-      // same edge scale as Stories: cards shrink to 0.8 as they enter or leave the row
-      var queued = false;
-      row.addEventListener("scroll", function () {
-        if (queued) return;
-        queued = true;
-        requestAnimationFrame(function () { queued = false; storiesUpdate(row); });
-      }, { passive: true });
-      storiesUpdate(row);
     });
   }
   // Home › account cards: one card per page (CSS scroll snap), the Slider Indicator follows the scroll.
