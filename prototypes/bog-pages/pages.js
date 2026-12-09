@@ -153,7 +153,7 @@
     page.removeAttribute("data-leaving");
   }
 
-  // Stories and other sideways rows (.pg-actions[data-scroll]): a card scales with how much of it is inside the strip.
+  // Stories and other sideways rows (.pg-actions[data-scroll], Offers .pg-hscroll): a card scales with how much of it is inside the strip.
   // Fully in = 1; entering or leaving at either edge = down to 0.8, anchored on the side facing in.
   // Tied straight to the scroll position (no timer), smoothstep so it eases at both ends.
   var MIN = 0.8;
@@ -187,10 +187,19 @@
     [].forEach.call((root || document).querySelectorAll(".pg-account"), slider);
     // other sideways card rows (Offers): snap to a card; the mouse drag lands on one too
     [].forEach.call((root || document).querySelectorAll(".pg-hscroll"), function (row) {
-      if (row._bogDrag) return;
+      if (row._bogDrag) return row._bogNoScale || storiesUpdate(row);
       row._bogDrag = true;
       snapDrag(row);
       pullRow(row);
+      if (row.querySelector(":scope > .pg-hero")) { row._bogNoScale = true; return; }   // big top offers: no edge scale
+      // same edge scale as Stories: cards shrink to 0.8 as they enter or leave the row
+      var queued = false;
+      row.addEventListener("scroll", function () {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () { queued = false; storiesUpdate(row); });
+      }, { passive: true });
+      storiesUpdate(row);
     });
   }
   // Home › account cards: one card per page (CSS scroll snap), the Slider Indicator follows the scroll.
@@ -440,6 +449,21 @@
     var main = screen.querySelector(".bog-section-page"), res = screen.querySelector(".pg-results");
     var body = screen.querySelector(".screen__body");
     var out = showResults ? main : res, inn = showResults ? res : main;
+    // inside a category or results: QR becomes Back (and back), with the same pop as the nav row morph
+    var qr = screen.querySelector('.screen__top [aria-label="QR"]'), bk = screen.querySelector(".pg-nav-back");
+    if (qr && bk) {
+      var from = showResults ? qr : bk, to = showResults ? bk : qr;
+      if (!from.hidden) {
+        var flip = function () {
+          from.getAnimations().forEach(function (a) { a.cancel(); });
+          from.hidden = true; to.hidden = false;
+          if (still()) return;
+          to.animate({ scale: [0, 1] }, { duration: 400, easing: POP });
+          to.animate({ opacity: [0, 1] }, { duration: 100, easing: "linear" });
+        };
+        if (still()) flip(); else popOut(from).finished.then(flip);
+      }
+    }
     var go = function () {
       out.hidden = true;
       if (fillGrid) fillGrid();
@@ -489,6 +513,8 @@
     // the section's ყველა button and a tap on the end arrow open the same view
     var all = e.target.closest('.screen[data-page="offers"] .bog-section__header > .bog-btn, .screen[data-page="offers"] .pg-more .bog-icon-btn');
     if (all) { openSection(all.closest(".bog-section")); return; }
+    var back = e.target.closest('.screen[data-page="offers"] .pg-nav-back');
+    if (back) { clearFilters(back.closest(".screen")); return; }
     var sheetBtn = e.target.closest("#offers-filter [data-sheet-close].bog-btn, #offers-filter [data-filter-clear]");
     if (!sheetBtn) return;
     var screen = document.querySelector('.screen[data-page="offers"]');

@@ -274,12 +274,13 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 }
 .pg-hscroll::-webkit-scrollbar { display: none; }
 .pg-hscroll > * { flex: none; }
+.pg-hscroll { position: relative; }   /* cards measure their offset from the row (edge scale, pages.js) */
 /* Rows snap so a card always lands at the left edge (16px in), like the native app's carousels */
 .pg-hscroll { scroll-snap-type: x mandatory; scroll-padding-inline: var(--spacing-layout-padding-sides); overscroll-behavior-x: contain; }
 .pg-hscroll > * { scroll-snap-align: start; }
 .pg-hscroll img { -webkit-user-drag: none; }
 .pg-hscroll .bog-feature[data-size="small"] { width: 163.5px; }
-.pg-more { display: flex; align-items: center; height: 123px; padding: 0 12px 0 0; }
+.pg-more { display: flex; align-items: center; height: 123px; padding: 0 20px 0 12px; }   /* room for the arrow to grow (×1.25) and its ring */
 
 /* Large Feature Card as in Figma: picture fills the card, info on a blurred 75% white strip */
 .bog-feature[data-size="large"].pg-hero { position: relative; width: 339px; height: 255px;
@@ -404,6 +405,8 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
   opacity: clamp(0, calc(var(--pull, 0) * 5), 1);
   pointer-events: none;
 }
+/* full: the ring goes away and the button itself fills, nothing left outside it */
+.pg-more[data-armed] .bog-icon-btn::after { opacity: 0; }
 .pg-more[data-armed] .bog-icon-btn { --_bg: var(--button-primary-default); --_fg: var(--text-on-primary); animation: pg-more-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
 @keyframes pg-more-pop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
 
@@ -495,3 +498,4 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
 .pg-mascot__anim { --aiko: 32px; position: absolute; left: 50%; top: 50%; width: var(--aiko); height: var(--aiko); translate: -50% -50%; display: block; }
 .pg-mascot__anim > svg { display: block; width: 100% !important; height: 100% !important; }
 .pg-mascot__pic[data-playing] > img { visibility: hidden; }
+.screen__top .bog-icon-btn[hidden] { display: none; }   /* Offers: QR / Back swap */
