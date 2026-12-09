@@ -42,20 +42,16 @@ html.bog-sheet-locked .screen__body { overflow: hidden; }
   inset: 0 0 -56px;                /* solid behind the nav bar plus 8 px, then a soft 48 px fade below it */
   z-index: -1;
   pointer-events: none;
-  background: var(--_top, #fff);
-  -webkit-backdrop-filter: blur(8px);
-          backdrop-filter: blur(8px);
-  /* eased fade (more stops than a straight line, so it has no hard edge) */
-  --_fade: linear-gradient(180deg,
-    #000 calc(100% - 48px),
-    rgba(0, 0, 0, .92) calc(100% - 40px),
-    rgba(0, 0, 0, .75) calc(100% - 32px),
-    rgba(0, 0, 0, .5) calc(100% - 24px),
-    rgba(0, 0, 0, .27) calc(100% - 16px),
-    rgba(0, 0, 0, .1) calc(100% - 8px),
+  /* plain gradient, no blur: solid page colour behind the nav bar, then an eased 48 px fade to clear */
+  --_c: var(--_top, #fff);
+  background: linear-gradient(180deg,
+    var(--_c) calc(100% - 48px),
+    color-mix(in srgb, var(--_c) 92%, transparent) calc(100% - 40px),
+    color-mix(in srgb, var(--_c) 75%, transparent) calc(100% - 32px),
+    color-mix(in srgb, var(--_c) 50%, transparent) calc(100% - 24px),
+    color-mix(in srgb, var(--_c) 27%, transparent) calc(100% - 16px),
+    color-mix(in srgb, var(--_c) 10%, transparent) calc(100% - 8px),
     transparent 100%);
-  -webkit-mask: var(--_fade);
-          mask: var(--_fade);
   /* follows the scroll position directly (no timer): 0 at the top, fully on after 16 px (pages.js sets --_nav) */
   opacity: var(--_nav, 0);
 }
